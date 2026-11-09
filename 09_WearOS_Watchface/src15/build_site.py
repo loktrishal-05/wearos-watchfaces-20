@@ -3,7 +3,7 @@ import os, sys, json, html
 sys.path.insert(0, os.path.dirname(__file__))
 from faces_data import FACES
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")); SITE = os.path.join(ROOT, "_site_repo")
-REPO = "loktrishal-05/wearos-watchfaces-showcase"
+REPO = "loktrishal-05/wearos-watchfaces-20"
 for f in FACES:
     f["taps"] = [t for t in ("tap1", "tap2") if os.path.exists(os.path.join(SITE, "videos", f"{f['id']}_{t}.mp4"))]
 data = json.dumps(FACES, ensure_ascii=False)

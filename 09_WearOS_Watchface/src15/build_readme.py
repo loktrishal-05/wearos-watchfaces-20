@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from faces_data import FACES
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 USER = "loktrishal-05"; SHOW = "wearos-watchfaces-showcase"; MAIN = "wearos-watchfaces-20"
-RAW = "site"; PAGES = "site/index.html"; REL = f"https://github.com/{USER}/{MAIN}/releases"   # private repo: media lives in /site; the live demo runs locally (see README) until a public Pages site is approved
+RAW = "docs"; PAGES = f"https://{USER}.github.io/{MAIN}/"; REL = f"https://github.com/{USER}/{MAIN}/releases/latest"   # private repo: media lives in /site; the live demo runs locally (see README) until a public Pages site is approved
 
 
 def nice(f): return f["id"].split("_", 1)[0] + " - " + f["name"]
@@ -20,11 +20,8 @@ A(f"""<div align="center">
 
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### Live demo: see every design and TEST THE TOUCH in your browser
-```bash
-python -m http.server -d site 8000     # then open http://localhost:8000  (touch demo)  and  http://localhost:8000/game/  (Pixel Quest)
-```
-The same `site/` folder can be hosted on any static host (GitHub Pages, Vercel, Netlify) - see [Publish the demo](#publish-the-demo).
+### [>> Live demo: see every design and TEST THE TOUCH in your browser <<]({PAGES})
+### [Play Pixel Quest in the browser]({PAGES}game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files]({REL})
 
 <img src="{RAW}/gifs/A01_MeFilter.gif" width="190"> <img src="{RAW}/gifs/R10_ThunderSky.gif" width="190"> <img src="{RAW}/gifs/R12_KoiPond.gif" width="190"> <img src="{RAW}/gifs/A03_PixelQuest.gif" width="190">
 
@@ -41,7 +38,7 @@ The same `site/` folder can be hosted on any static host (GitHub Pages, Vercel, 
 6. [Design files (Figma and Adobe)](#design-files-figma-and-adobe)
 7. [Build from source](#build-from-source)
 8. [Repository layout](#repository-layout)
-9. [Publish the demo](#publish-the-demo)
+9. [Hosting](#hosting)
 10. [Known limits](#known-limits)
 11. [Credits, licences and AI disclosure](#credits-licences-and-ai-disclosure)
 
@@ -76,7 +73,7 @@ for f in FACES:
 
 **How it was designed:** {f['how']}
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/{f['id']}.apk`
+[Try it in the live demo]({PAGES}) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/{f['id']}.apk`
 
 </td></tr></table>
 """)
@@ -110,7 +107,7 @@ flowchart LR
 **Tools.** Claude (design + code) and Codex (OpenAI) wrote the code; Codex wrote the Pixel Quest app, the base of Thunder Sky and the browser port of the game. Logged in `06_Compliance_Records/AI_Use_Log.md`.
 
 ## Test the touch features
-**A. In the browser (nothing to install):** run the demo (`python -m http.server -d site 8000`, open http://localhost:8000), pick a design, click the watch screen. You see the real recorded reaction for that touch (faces with several reactions cycle through them). Arrow keys switch designs. `site/game/index.html` (http://localhost:8000/game/) is the playable Pixel Quest - mouse, touch or Space.
+**A. In the browser (nothing to install):** open the [live demo]({PAGES}) (or run `python -m http.server -d docs 8000` locally), pick a design, click the watch screen. You see the real recorded reaction for that touch (faces with several reactions cycle through them). Arrow keys switch designs. The [Pixel Quest page]({PAGES}game/) is playable - mouse, touch or Space.
 
 **B. On a Wear OS emulator or your own watch:**
 ```bash
@@ -135,8 +132,8 @@ Face ids are `com.nightglass.<aNN|rNN>v2` (e.g. `a01v2`, `r10v2`); the N-series 
 
 Faces N01-N06 draw time/date as live system text, so their PSD has the sprite layers (hidden) plus one visible emulator-capture layer.
 
-## Publish the demo
-`site/` is a plain static site (no build step). To let other people open it: make a *public* repo (or make this one public), enable **Settings > Pages > Deploy from branch > /site** - or drag the `site` folder onto Netlify / Vercel. Until then the demo only runs locally.
+## Hosting
+The demo is the static folder `docs/` served by GitHub Pages (Settings > Pages > Deploy from branch > `main` / `/docs`). No build step; it also works on Netlify / Vercel or locally with `python -m http.server -d docs 8000`. Downloads (APKs, Figma set, Adobe set) are attached to the [latest release]({REL}).
 
 ## Build from source
 Requirements: Windows or Linux, Python 3.10+ (`numpy pillow opencv-python psd-tools scipy`), Android SDK build-tools 34+, a keystore of your own (the original is not in the repo), Chrome + `pip install playwright` and `npm i three @pixiv/three-vrm` for the 3D avatar.

@@ -2,7 +2,7 @@
 # Records each face live on the emulator, one installed at a time (so its picker slot is always the same).
 export MSYS_NO_PATHCONV=1
 E="adb -s emulator-5554"; OUT="$1"; mkdir -p "$OUT"
-BASE="/c/Users/Lohith k/Desktop/Titan , Fastrack warch/09_WearOS_Watchface"
+BASE="/path/to/project/09_WearOS_Watchface"
 ALLPK="r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 n01 n02 n03 n04 n05 probe"
 clean() { for p in $ALLPK; do $E uninstall com.nightglass.$p >/dev/null 2>&1; done; sleep 2; }
 back() { for i in 1 2 3 4 5; do $E shell input keyevent 4; sleep .6; done; }

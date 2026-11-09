@@ -20,6 +20,6 @@ def package(wd, pkg, label, out, wff_version=1, minsdk=33, permissions=()):
     run([BT + "/aapt2.exe", "link", "-o", wd + "/unsigned.apk", "-I", AJAR, "--manifest", man, "--min-sdk-version", str(minsdk), "--target-sdk-version", "34", "--version-code", "1", "--version-name", "1.0", "-R", wd + "/compiled.zip", "--auto-add-overlay"])
     run([BT + "/zipalign.exe", "-p", "-f", "4", wd + "/unsigned.apk", wd + "/aligned.apk"])
     ks = os.path.join(ROOT, "night_glass_personal.keystore"); os.makedirs(os.path.dirname(out), exist_ok=True)
-    run(f'"{BT}/apksigner.bat" sign --ks "{ks}" --ks-pass pass:nightglass --key-pass pass:nightglass --out "{out}" "{wd}/aligned.apk"')
+    run(f'"{BT}/apksigner.bat" sign --ks "{ks}" --ks-pass pass:YOUR_KEYSTORE_PASSWORD --key-pass pass:YOUR_KEYSTORE_PASSWORD --out "{out}" "{wd}/aligned.apk"')
     if os.path.exists(out + ".idsig"): os.remove(out + ".idsig")
     return out

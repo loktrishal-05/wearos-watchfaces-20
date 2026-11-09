@@ -6,13 +6,10 @@
 
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### Live demo: see every design and TEST THE TOUCH in your browser
-```bash
-python -m http.server -d site 8000     # then open http://localhost:8000  (touch demo)  and  http://localhost:8000/game/  (Pixel Quest)
-```
-The same `site/` folder can be hosted on any static host (GitHub Pages, Vercel, Netlify) - see [Publish the demo](#publish-the-demo).
+### [>> Live demo: see every design and TEST THE TOUCH in your browser <<](https://loktrishal-05.github.io/wearos-watchfaces-20/)
+### [Play Pixel Quest in the browser](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest)
 
-<img src="site/gifs/A01_MeFilter.gif" width="190"> <img src="site/gifs/R10_ThunderSky.gif" width="190"> <img src="site/gifs/R12_KoiPond.gif" width="190"> <img src="site/gifs/A03_PixelQuest.gif" width="190">
+<img src="docs/gifs/A01_MeFilter.gif" width="190"> <img src="docs/gifs/R10_ThunderSky.gif" width="190"> <img src="docs/gifs/R12_KoiPond.gif" width="190"> <img src="docs/gifs/A03_PixelQuest.gif" width="190">
 
 </div>
 
@@ -27,7 +24,7 @@ The same `site/` folder can be hosted on any static host (GitHub Pages, Vercel, 
 6. [Design files (Figma and Adobe)](#design-files-figma-and-adobe)
 7. [Build from source](#build-from-source)
 8. [Repository layout](#repository-layout)
-9. [Publish the demo](#publish-the-demo)
+9. [Hosting](#hosting)
 10. [Known limits](#known-limits)
 11. [Credits, licences and AI disclosure](#credits-licences-and-ai-disclosure)
 
@@ -42,18 +39,18 @@ Twenty watch faces for round Wear OS watches (450 x 450), each with its **own wa
 
 ## Gallery
 <table>
-<tr><td align='center'><img src='site/gifs/A01_MeFilter.gif' width='170'><br><b>A01 - Me-Filter</b><br><sub>A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.</sub></td><td align='center'><img src='site/gifs/A02_SynthwaveDrive.gif' width='170'><br><b>A02 - Synthwave Drive</b><br><sub>80s neon sunset with a road grid that keeps moving toward the horizon.</sub></td><td align='center'><img src='site/gifs/A03_PixelQuest.gif' width='170'><br><b>A03 - Pixel Quest</b><br><sub>An 8-bit world where the time is your score - with a real game one tap away.</sub></td><td align='center'><img src='site/gifs/R01_RainWindow.gif' width='170'><br><b>R01 - Rain Window</b><br><sub>A rainy night street seen through a wet window.</sub></td></tr>
-<tr><td align='center'><img src='site/gifs/R02_MonsoonHills.gif' width='170'><br><b>R02 - Monsoon Hills</b><br><sub>A real misty monsoon forest with a brass sun-dial that follows the sky.</sub></td><td align='center'><img src='site/gifs/R03_SnowfallNight.gif' width='170'><br><b>R03 - Snowfall Night</b><br><sub>A snowy village at night that tells time in words.</sub></td><td align='center'><img src='site/gifs/R04_FrostedPane.gif' width='170'><br><b>R04 - Frosted Pane</b><br><sub>Ice crystals growing on a twilight window around a Roman dial.</sub></td><td align='center'><img src='site/gifs/R05_DeepBlue.gif' width='170'><br><b>R05 - Deep Blue</b><br><sub>A giant manta ray gliding through deep blue water - just the time on top.</sub></td></tr>
-<tr><td align='center'><img src='site/gifs/R06_Cosmos.gif' width='170'><br><b>R06 - Cosmos</b><br><sub>Time as a constellation in a purple nebula.</sub></td><td align='center'><img src='site/gifs/R07_EmberNight.gif' width='170'><br><b>R07 - Ember Night</b><br><sub>A campfire in a pine forest with glowing dot-matrix numerals.</sub></td><td align='center'><img src='site/gifs/R08_Fireflies.gif' width='170'><br><b>R08 - Fireflies</b><br><sub>Handwritten glowing digits floating over a dark meadow.</sub></td><td align='center'><img src='site/gifs/R09_AuroraPeak.gif' width='170'><br><b>R09 - Aurora Peak</b><br><sub>Aurora curtains over snowy peaks with huge gradient numerals.</sub></td></tr>
-<tr><td align='center'><img src='site/gifs/R10_ThunderSky.gif' width='170'><br><b>R10 - Thunder Sky</b><br><sub>A real coastal storm with lightning that strikes live.</sub></td><td align='center'><img src='site/gifs/R11_GoldenShore.gif' width='170'><br><b>R11 - Golden Shore</b><br><sub>A golden sunset over the sea with a split serif clock.</sub></td><td align='center'><img src='site/gifs/R12_KoiPond.gif' width='170'><br><b>R12 - Koi Pond</b><br><sub>Two koi really swim laps around a lily pond.</sub></td><td align='center'><img src='site/gifs/N01_AuroraSmoke.gif' width='170'><br><b>N01 - Aurora Smoke</b><br><sub>Flowing multicolour light waves with smoke where you touch.</sub></td></tr>
-<tr><td align='center'><img src='site/gifs/N02_Mochi.gif' width='170'><br><b>N02 - Mochi</b><br><sub>A kitten that lives in your watch and reacts when you touch it.</sub></td><td align='center'><img src='site/gifs/N03_NovaHUD.gif' width='170'><br><b>N03 - Nova HUD</b><br><sub>An assistant-style HUD with voice bars and an hour-based greeting.</sub></td><td align='center'><img src='site/gifs/N04_Orbit.gif' width='170'><br><b>N04 - Orbit</b><br><sub>Hours, minutes and seconds as planets on orbits.</sub></td><td align='center'><img src='site/gifs/N06_GalaxyWarp.gif' width='170'><br><b>N06 - Galaxy Warp</b><br><sub>Your galaxy picture as a living 3D space - touch to fly through it.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/A01_MeFilter.gif' width='170'><br><b>A01 - Me-Filter</b><br><sub>A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.</sub></td><td align='center'><img src='docs/gifs/A02_SynthwaveDrive.gif' width='170'><br><b>A02 - Synthwave Drive</b><br><sub>80s neon sunset with a road grid that keeps moving toward the horizon.</sub></td><td align='center'><img src='docs/gifs/A03_PixelQuest.gif' width='170'><br><b>A03 - Pixel Quest</b><br><sub>An 8-bit world where the time is your score - with a real game one tap away.</sub></td><td align='center'><img src='docs/gifs/R01_RainWindow.gif' width='170'><br><b>R01 - Rain Window</b><br><sub>A rainy night street seen through a wet window.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/R02_MonsoonHills.gif' width='170'><br><b>R02 - Monsoon Hills</b><br><sub>A real misty monsoon forest with a brass sun-dial that follows the sky.</sub></td><td align='center'><img src='docs/gifs/R03_SnowfallNight.gif' width='170'><br><b>R03 - Snowfall Night</b><br><sub>A snowy village at night that tells time in words.</sub></td><td align='center'><img src='docs/gifs/R04_FrostedPane.gif' width='170'><br><b>R04 - Frosted Pane</b><br><sub>Ice crystals growing on a twilight window around a Roman dial.</sub></td><td align='center'><img src='docs/gifs/R05_DeepBlue.gif' width='170'><br><b>R05 - Deep Blue</b><br><sub>A giant manta ray gliding through deep blue water - just the time on top.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/R06_Cosmos.gif' width='170'><br><b>R06 - Cosmos</b><br><sub>Time as a constellation in a purple nebula.</sub></td><td align='center'><img src='docs/gifs/R07_EmberNight.gif' width='170'><br><b>R07 - Ember Night</b><br><sub>A campfire in a pine forest with glowing dot-matrix numerals.</sub></td><td align='center'><img src='docs/gifs/R08_Fireflies.gif' width='170'><br><b>R08 - Fireflies</b><br><sub>Handwritten glowing digits floating over a dark meadow.</sub></td><td align='center'><img src='docs/gifs/R09_AuroraPeak.gif' width='170'><br><b>R09 - Aurora Peak</b><br><sub>Aurora curtains over snowy peaks with huge gradient numerals.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/R10_ThunderSky.gif' width='170'><br><b>R10 - Thunder Sky</b><br><sub>A real coastal storm with lightning that strikes live.</sub></td><td align='center'><img src='docs/gifs/R11_GoldenShore.gif' width='170'><br><b>R11 - Golden Shore</b><br><sub>A golden sunset over the sea with a split serif clock.</sub></td><td align='center'><img src='docs/gifs/R12_KoiPond.gif' width='170'><br><b>R12 - Koi Pond</b><br><sub>Two koi really swim laps around a lily pond.</sub></td><td align='center'><img src='docs/gifs/N01_AuroraSmoke.gif' width='170'><br><b>N01 - Aurora Smoke</b><br><sub>Flowing multicolour light waves with smoke where you touch.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/N02_Mochi.gif' width='170'><br><b>N02 - Mochi</b><br><sub>A kitten that lives in your watch and reacts when you touch it.</sub></td><td align='center'><img src='docs/gifs/N03_NovaHUD.gif' width='170'><br><b>N03 - Nova HUD</b><br><sub>An assistant-style HUD with voice bars and an hour-based greeting.</sub></td><td align='center'><img src='docs/gifs/N04_Orbit.gif' width='170'><br><b>N04 - Orbit</b><br><sub>Hours, minutes and seconds as planets on orbits.</sub></td><td align='center'><img src='docs/gifs/N06_GalaxyWarp.gif' width='170'><br><b>N06 - Galaxy Warp</b><br><sub>Your galaxy picture as a living 3D space - touch to fly through it.</sub></td></tr>
 </table>
 
 ## Every design explained
 Each entry: what the face shows, how touch behaves, and how it was made.
 
 ### A01 - Me-Filter
-<table><tr><td width="330"><img src="site/images/A01_MeFilter.jpg" width="320"><br><img src="site/gifs/A01_MeFilter.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/A01_MeFilter.jpg" width="320"><br><img src="docs/gifs/A01_MeFilter.gif" width="150"></td><td valign="top">
 
 *A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.*
 
@@ -68,12 +65,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A real PBR 3D character (free Mixamo 'Michelle' glTF) is lit with image-based light plus key / rim / fill lights and rendered frame by frame in headless Chrome with three.js. The rig bones drive the wave, sway and cheer poses. A neon bokeh backdrop, white sticker outline, glass 'Hi!' bubble and 3D hearts are added in Python. 48 idle frames + 3 x 12 reaction frames become a looping animation and a tap sequence in the Watch Face Format XML.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A01_MeFilter.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A01_MeFilter.apk`
 
 </td></tr></table>
 
 ### A02 - Synthwave Drive
-<table><tr><td width="330"><img src="site/images/A02_SynthwaveDrive.jpg" width="320"><br><img src="site/gifs/A02_SynthwaveDrive.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/A02_SynthwaveDrive.jpg" width="320"><br><img src="docs/gifs/A02_SynthwaveDrive.gif" width="150"></td><td valign="top">
 
 *80s neon sunset with a road grid that keeps moving toward the horizon.*
 
@@ -88,12 +85,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Everything is drawn by code: a gradient sky, a sun with slits that slide down each frame, two wire-frame mountain ranges and a perspective grid whose lines advance in a 16-frame loop. The numerals are rendered with a vertical chrome gradient and glow, then selected live by alpha expressions on the real time.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A02_SynthwaveDrive.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A02_SynthwaveDrive.apk`
 
 </td></tr></table>
 
 ### A03 - Pixel Quest
-<table><tr><td width="330"><img src="site/images/A03_PixelQuest.jpg" width="320"><br><img src="site/gifs/A03_PixelQuest.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/A03_PixelQuest.jpg" width="320"><br><img src="docs/gifs/A03_PixelQuest.gif" width="150"></td><td valign="top">
 
 *An 8-bit world where the time is your score - with a real game one tap away.*
 
@@ -108,12 +105,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Face: pixel art drawn with code and a hand-made 3x5 bitmap font. Game: a standalone Android app written in plain Java/Canvas (no Gradle, no libraries) by Codex, built with aapt2, d8 and apksigner, and verified on the emulator. A browser port is playable on this site.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A03_PixelQuest.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A03_PixelQuest.apk`
 
 </td></tr></table>
 
 ### R01 - Rain Window
-<table><tr><td width="330"><img src="site/images/R01_RainWindow.jpg" width="320"><br><img src="site/gifs/R01_RainWindow.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R01_RainWindow.jpg" width="320"><br><img src="docs/gifs/R01_RainWindow.gif" width="150"></td><td valign="top">
 
 *A rainy night street seen through a wet window.*
 
@@ -128,12 +125,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The background is an AI-made rainy-window photo (kept at the owner's request). 34 refractive drops are computed in code: each drop shows an upside-down magnified crop of the scene with highlight and shadow rim. Three drops slide down in a 24-frame loop leaving a clear trail.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R01_RainWindow.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R01_RainWindow.apk`
 
 </td></tr></table>
 
 ### R02 - Monsoon Hills
-<table><tr><td width="330"><img src="site/images/R02_MonsoonHills.jpg" width="320"><br><img src="site/gifs/R02_MonsoonHills.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R02_MonsoonHills.jpg" width="320"><br><img src="docs/gifs/R02_MonsoonHills.gif" width="150"></td><td valign="top">
 
 *A real misty monsoon forest with a brass sun-dial that follows the sky.*
 
@@ -148,12 +145,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A CC0 360-degree panorama (Poly Haven 'misty_pines') is projected through a virtual camera that drifts slowly (18 frames). Rain (two depth layers) and tileable FFT-noise mist drift on top. The brass arc, studs, sun, moon and glass digits are shaded in Python with a small normal-map lighting model.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R02_MonsoonHills.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R02_MonsoonHills.apk`
 
 </td></tr></table>
 
 ### R03 - Snowfall Night
-<table><tr><td width="330"><img src="site/images/R03_SnowfallNight.jpg" width="320"><br><img src="site/gifs/R03_SnowfallNight.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R03_SnowfallNight.jpg" width="320"><br><img src="docs/gifs/R03_SnowfallNight.gif" width="150"></td><td valign="top">
 
 *A snowy village at night that tells time in words.*
 
@@ -168,12 +165,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Rooftop silhouettes, a glowing lamp and moon are painted in code; snow falls in two parallax loops. The word clock is built from sprites; expressions pick the phrase (round(minute/5)) and switch to the next hour word after 32 minutes.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R03_SnowfallNight.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R03_SnowfallNight.apk`
 
 </td></tr></table>
 
 ### R04 - Frosted Pane
-<table><tr><td width="330"><img src="site/images/R04_FrostedPane.jpg" width="320"><br><img src="site/gifs/R04_FrostedPane.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R04_FrostedPane.jpg" width="320"><br><img src="docs/gifs/R04_FrostedPane.gif" width="150"></td><td valign="top">
 
 *Ice crystals growing on a twilight window around a Roman dial.*
 
@@ -188,12 +185,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The frost is drawn by a recursive branching (dendrite) algorithm growing inward from the rim over a blue gradient. Numerals are drawn in a serif font; the hands rotate with native angle expressions.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R04_FrostedPane.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R04_FrostedPane.apk`
 
 </td></tr></table>
 
 ### R05 - Deep Blue
-<table><tr><td width="330"><img src="site/images/R05_DeepBlue.jpg" width="320"><br><img src="site/gifs/R05_DeepBlue.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R05_DeepBlue.jpg" width="320"><br><img src="docs/gifs/R05_DeepBlue.gif" width="150"></td><td valign="top">
 
 *A giant manta ray gliding through deep blue water - just the time on top.*
 
@@ -208,12 +205,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A real photo (giant manta ray, Wikimedia Commons CC BY-SA) is extended to a square with blurred water and a darkening reef, then a slow floating camera (24 frames) and subtle marine snow are added. The UI was deliberately reduced to a clean time and date after feedback.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R05_DeepBlue.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R05_DeepBlue.apk`
 
 </td></tr></table>
 
 ### R06 - Cosmos
-<table><tr><td width="330"><img src="site/images/R06_Cosmos.jpg" width="320"><br><img src="site/gifs/R06_Cosmos.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R06_Cosmos.jpg" width="320"><br><img src="docs/gifs/R06_Cosmos.gif" width="150"></td><td valign="top">
 
 *Time as a constellation in a purple nebula.*
 
@@ -228,12 +225,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The nebula is fractal noise coloured purple/blue/pink; stars twinkle in a looping animation. Hour and minute stars are placed by sin/cos expressions of the live time.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R06_Cosmos.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R06_Cosmos.apk`
 
 </td></tr></table>
 
 ### R07 - Ember Night
-<table><tr><td width="330"><img src="site/images/R07_EmberNight.jpg" width="320"><br><img src="site/gifs/R07_EmberNight.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R07_EmberNight.jpg" width="320"><br><img src="docs/gifs/R07_EmberNight.gif" width="150"></td><td valign="top">
 
 *A campfire in a pine forest with glowing dot-matrix numerals.*
 
@@ -248,12 +245,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Forest silhouettes and fire glow are painted in code; embers rise in a loop. Each digit is a grid of ember dots, and a few dots per digit flicker with sin(time) alpha expressions.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R07_EmberNight.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R07_EmberNight.apk`
 
 </td></tr></table>
 
 ### R08 - Fireflies
-<table><tr><td width="330"><img src="site/images/R08_Fireflies.jpg" width="320"><br><img src="site/gifs/R08_Fireflies.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R08_Fireflies.jpg" width="320"><br><img src="docs/gifs/R08_Fireflies.gif" width="150"></td><td valign="top">
 
 *Handwritten glowing digits floating over a dark meadow.*
 
@@ -268,12 +265,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Tree silhouettes, a big moon and ground mist are drawn by code; fireflies drift and blink in a loop. The 8 moon phases are pre-rendered and picked by the battery expression.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R08_Fireflies.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R08_Fireflies.apk`
 
 </td></tr></table>
 
 ### R09 - Aurora Peak
-<table><tr><td width="330"><img src="site/images/R09_AuroraPeak.jpg" width="320"><br><img src="site/gifs/R09_AuroraPeak.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R09_AuroraPeak.jpg" width="320"><br><img src="docs/gifs/R09_AuroraPeak.gif" width="150"></td><td valign="top">
 
 *Aurora curtains over snowy peaks with huge gradient numerals.*
 
@@ -288,12 +285,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Mountain silhouettes, stars and animated aurora curtains are generated by code; the numerals are cut from a gradient. (An experimental ray-cast 3D version was tried and rejected - this is the earlier look, restored.)
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R09_AuroraPeak.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R09_AuroraPeak.apk`
 
 </td></tr></table>
 
 ### R10 - Thunder Sky
-<table><tr><td width="330"><img src="site/images/R10_ThunderSky.jpg" width="320"><br><img src="site/gifs/R10_ThunderSky.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R10_ThunderSky.jpg" width="320"><br><img src="docs/gifs/R10_ThunderSky.gif" width="150"></td><td valign="top">
 
 *A real coastal storm with lightning that strikes live.*
 
@@ -308,12 +305,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A CC0 panorama (Poly Haven 'red_hill_cloudy') is graded into a dark storm with drifting procedural clouds and two rain layers. Eight lightning bolts are generated by midpoint displacement with branching forks. Each bolt is a frame sequence with a different prime period, so strikes come at irregular times: four quick flicker pulses plus a sky glow. (Sub-second timing cannot come from expressions, which refresh about once a second, so strikes are frame loops.) Hands are shaded with a bevel/normal-map lighting model.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R10_ThunderSky.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R10_ThunderSky.apk`
 
 </td></tr></table>
 
 ### R11 - Golden Shore
-<table><tr><td width="330"><img src="site/images/R11_GoldenShore.jpg" width="320"><br><img src="site/gifs/R11_GoldenShore.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R11_GoldenShore.jpg" width="320"><br><img src="docs/gifs/R11_GoldenShore.gif" width="150"></td><td valign="top">
 
 *A golden sunset over the sea with a split serif clock.*
 
@@ -328,12 +325,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Sunset gradient, sun disc and animated wave bands with sun sparkle are drawn in code. The stamp edge is a procedurally serrated polygon.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R11_GoldenShore.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R11_GoldenShore.apk`
 
 </td></tr></table>
 
 ### R12 - Koi Pond
-<table><tr><td width="330"><img src="site/images/R12_KoiPond.jpg" width="320"><br><img src="site/gifs/R12_KoiPond.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/R12_KoiPond.jpg" width="320"><br><img src="docs/gifs/R12_KoiPond.gif" width="150"></td><td valign="top">
 
 *Two koi really swim laps around a lily pond.*
 
@@ -348,12 +345,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Each koi is a top-view body drawn with a travelling sine wave (12 body poses), shaded with a distance-field bevel, with veined translucent fins and a soft water shadow. A 240-frame, 24-second loop moves both fish on meandering orbits (radius wobble, speed changes) with the heading following the path tangent.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R12_KoiPond.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R12_KoiPond.apk`
 
 </td></tr></table>
 
 ### N01 - Aurora Smoke
-<table><tr><td width="330"><img src="site/images/N01_AuroraSmoke.jpg" width="320"><br><img src="site/gifs/N01_AuroraSmoke.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/N01_AuroraSmoke.jpg" width="320"><br><img src="docs/gifs/N01_AuroraSmoke.gif" width="150"></td><td valign="top">
 
 *Flowing multicolour light waves with smoke where you touch.*
 
@@ -368,12 +365,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Glowing waves are pre-rendered with additive gradients and looped; the smoke burst is a tap-triggered frame sequence.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N01_AuroraSmoke.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N01_AuroraSmoke.apk`
 
 </td></tr></table>
 
 ### N02 - Mochi
-<table><tr><td width="330"><img src="site/images/N02_Mochi.jpg" width="320"><br><img src="site/gifs/N02_Mochi.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/N02_Mochi.jpg" width="320"><br><img src="docs/gifs/N02_Mochi.gif" width="150"></td><td valign="top">
 
 *A kitten that lives in your watch and reacts when you touch it.*
 
@@ -388,12 +385,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The kitten and the room are drawn by code in a toon style; reactions are tap-triggered sequences.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N02_Mochi.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N02_Mochi.apk`
 
 </td></tr></table>
 
 ### N03 - Nova HUD
-<table><tr><td width="330"><img src="site/images/N03_NovaHUD.jpg" width="320"><br><img src="site/gifs/N03_NovaHUD.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/N03_NovaHUD.jpg" width="320"><br><img src="docs/gifs/N03_NovaHUD.gif" width="150"></td><td valign="top">
 
 *An assistant-style HUD with voice bars and an hour-based greeting.*
 
@@ -408,12 +405,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Neon rings are native arcs driven by steps and battery; the equaliser is a looped animation; the greeting is chosen by the hour expression.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N03_NovaHUD.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N03_NovaHUD.apk`
 
 </td></tr></table>
 
 ### N04 - Orbit
-<table><tr><td width="330"><img src="site/images/N04_Orbit.jpg" width="320"><br><img src="site/gifs/N04_Orbit.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/N04_Orbit.jpg" width="320"><br><img src="docs/gifs/N04_Orbit.gif" width="150"></td><td valign="top">
 
 *Hours, minutes and seconds as planets on orbits.*
 
@@ -428,12 +425,12 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Planet sprites rotate on orbit rings with angle expressions of the real time; the burst is a tap sequence.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N04_Orbit.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N04_Orbit.apk`
 
 </td></tr></table>
 
 ### N06 - Galaxy Warp
-<table><tr><td width="330"><img src="site/images/N06_GalaxyWarp.jpg" width="320"><br><img src="site/gifs/N06_GalaxyWarp.gif" width="150"></td><td valign="top">
+<table><tr><td width="330"><img src="docs/images/N06_GalaxyWarp.jpg" width="320"><br><img src="docs/gifs/N06_GalaxyWarp.gif" width="150"></td><td valign="top">
 
 *Your galaxy picture as a living 3D space - touch to fly through it.*
 
@@ -448,7 +445,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The owner's galaxy image is split into depth layers with code; a shatter clip (40 frames) and a warp-flight clip (44 frames) play on touch; dust layers orbit and a gyro element gives parallax.
 
-[Try it in the demo](site/index.html) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N06_GalaxyWarp.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N06_GalaxyWarp.apk`
 
 </td></tr></table>
 
@@ -482,7 +479,7 @@ flowchart LR
 **Tools.** Claude (design + code) and Codex (OpenAI) wrote the code; Codex wrote the Pixel Quest app, the base of Thunder Sky and the browser port of the game. Logged in `06_Compliance_Records/AI_Use_Log.md`.
 
 ## Test the touch features
-**A. In the browser (nothing to install):** run the demo (`python -m http.server -d site 8000`, open http://localhost:8000), pick a design, click the watch screen. You see the real recorded reaction for that touch (faces with several reactions cycle through them). Arrow keys switch designs. `site/game/index.html` (http://localhost:8000/game/) is the playable Pixel Quest - mouse, touch or Space.
+**A. In the browser (nothing to install):** open the [live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) (or run `python -m http.server -d docs 8000` locally), pick a design, click the watch screen. You see the real recorded reaction for that touch (faces with several reactions cycle through them). Arrow keys switch designs. The [Pixel Quest page](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) is playable - mouse, touch or Space.
 
 **B. On a Wear OS emulator or your own watch:**
 ```bash
@@ -507,8 +504,8 @@ Face ids are `com.nightglass.<aNN|rNN>v2` (e.g. `a01v2`, `r10v2`); the N-series 
 
 Faces N01-N06 draw time/date as live system text, so their PSD has the sprite layers (hidden) plus one visible emulator-capture layer.
 
-## Publish the demo
-`site/` is a plain static site (no build step). To let other people open it: make a *public* repo (or make this one public), enable **Settings > Pages > Deploy from branch > /site** - or drag the `site` folder onto Netlify / Vercel. Until then the demo only runs locally.
+## Hosting
+The demo is the static folder `docs/` served by GitHub Pages (Settings > Pages > Deploy from branch > `main` / `/docs`). No build step; it also works on Netlify / Vercel or locally with `python -m http.server -d docs 8000`. Downloads (APKs, Figma set, Adobe set) are attached to the [latest release](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest).
 
 ## Build from source
 Requirements: Windows or Linux, Python 3.10+ (`numpy pillow opencv-python psd-tools scipy`), Android SDK build-tools 34+, a keystore of your own (the original is not in the repo), Chrome + `pip install playwright` and `npm i three @pixiv/three-vrm` for the 3D avatar.

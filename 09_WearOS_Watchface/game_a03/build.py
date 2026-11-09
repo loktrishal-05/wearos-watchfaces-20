@@ -57,7 +57,7 @@ with zipfile.ZipFile(build / 'unsigned.apk', 'a') as apk:
 run(BT / 'zipalign.exe', '-p', '-f', '4', build / 'unsigned.apk', build / 'aligned.apk')
 out = ROOT / 'PixelQuest_Game.apk'
 run(BT / 'apksigner.bat', 'sign', '--ks', ROOT.parent / 'night_glass_personal.keystore',
-    '--ks-pass', 'pass:nightglass', '--key-pass', 'pass:nightglass', '--out', out, build / 'aligned.apk')
+    '--ks-pass', 'pass:YOUR_KEYSTORE_PASSWORD', '--key-pass', 'pass:YOUR_KEYSTORE_PASSWORD', '--out', out, build / 'aligned.apk')
 run(BT / 'apksigner.bat', 'verify', out)
 # The sandbox only permits writes in game_a03; ordinary builds also export the APK.
 if not os.environ.get('PIXELQUEST_SKIP_EXPORT'):

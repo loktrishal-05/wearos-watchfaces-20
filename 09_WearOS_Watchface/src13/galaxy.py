@@ -7,7 +7,7 @@ import os, sys, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import fx, nfaces as N
-SRC = r"C:/Users/Lohith k/Downloads/Loktrishal-Galaxy-DP.jpg"; S = 450; C = S / 2; rng = np.random.default_rng(11)
+SRC = r"galaxy.jpg"; S = 450; C = S / 2; rng = np.random.default_rng(11)
 sm = lambda x: x * x * (3 - 2 * x)
 
 def base_img():  # the user's picture, circular soft-vignette so the black edge is clean on the round screen

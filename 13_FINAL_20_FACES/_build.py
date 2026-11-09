@@ -1,5 +1,5 @@
 import os, subprocess, shutil, glob
-R = r"C:/Users/Lohith k/Desktop/Titan , Fastrack warch"; W = R + "/09_WearOS_Watchface"; O = R + "/13_FINAL_20_FACES"
+R = r"C:/path/to/project"; W = R + "/09_WearOS_Watchface"; O = R + "/13_FINAL_20_FACES"
 caps = {
  "R01_RainWindow": "Earlier rainy-window photo background (restored on request) with frosted outline numerals, date written sideways, steps = 10 rain drops. (no tap effect)",
  "R02_MonsoonHills": "REAL photographed misty monsoon forest (CC0 panorama, 3D camera drift) + live rain and mist; brass sun-dial arc with a lit sun / moon ball that follows the real time; frosted 3D glass digits; glass date pill; rice-terrace steps",

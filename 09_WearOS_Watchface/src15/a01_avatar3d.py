@@ -1,13 +1,13 @@
 """A01 Me-Filter v3 - a REAL 3D head built from the user's own photo (stays local, never uploaded): MediaPipe face mesh (478 3D landmarks) + a depth-falling-off
 hair/shoulder skirt -> textured 3D mesh that is rotated, blinked, smiled, mouth-opened and rendered with a software rasteriser (painter's algorithm, per-triangle affine texture warp).
 Snapchat-style layer: 3D flower crown (lit spheres that orbit with the head), neon halo, glass "Hi!" bubble, 3 tap reactions (wink+kiss hearts, WOW, heart-eyes grin).
-usage: python a01_avatar3d.py "path/to/photo.jpg"   (defaults to the best webcam shot found in Pictures/Camera Roll)"""
+usage: python a01_avatar3d.py "path/to/photo.jpg"   """
 import sys, os, math, glob, warnings; warnings.filterwarnings("ignore"); sys.path.insert(0, os.path.dirname(__file__))
 os.environ.setdefault("GLOG_minloglevel", "2"); os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 from photo3d import *; from kit import *
 import cv2, mediapipe as mp
 from scipy.spatial import Delaunay
-PHOTO = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Pictures/Camera Roll/WIN_20261005_09_51_03_Pro.jpg")
+PHOTO = sys.argv[1] if len(sys.argv) > 1 else "photo.jpg"
 
 # ---------------- 1. landmarks + person mask from the photo ----------------
 img_bgr = cv2.imread(PHOTO); H0, W0 = img_bgr.shape[:2]; rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
