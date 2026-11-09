@@ -175,15 +175,16 @@ def build():
         a=math.pi+j*math.pi/20; r=58; x,y=225+r*math.cos(a),374+r*.68*math.sin(a)
         d.line((x,y,225+(r-5)*math.cos(a),374+(r-5)*.68*math.sin(a)),fill=(164,190,209,190),width=1)
     d.text((177,377),'0',font=font('corbel.ttf',9),anchor='mm',fill=(144,167,187)); d.text((274,377),'GOAL',font=font('corbel.ttf',9),anchor='mm',fill=(144,167,187))
-    f.save('storm_gauge',gauge); f.xml('<Group name="storm_meter"><Variant mode="AMBIENT" target="alpha" value="110" />'); f.img('storm_gauge')
+    f.save('storm_gauge',gauge); f.xml('<Group x="0" y="-16" width="450" height="450" name="storm_meter"><Variant mode="AMBIENT" target="alpha" value="110" />'); f.img('storm_gauge')
     needle_mask=Image.new('L',(160,160)); ImageDraw.Draw(needle_mask).polygon([(78,80),(80,38),(82,80),(80,85)],fill=255)
     needle=metal(needle_mask,base=(178,143,116),bevel=1,depth=2)
     f.save('storm_needle',needle); f.rot('storm_needle','-90+180*min(1,max(0,[STEP_COUNT]/max(1,[STEP_GOAL])))',145,294,160,160)
     f.text(169,351,112,17,'%s',['[STEP_COUNT]'],13,'#ffdce7ef',amb=140)
-    f.text(155,393,140,17,'BATTERY  %s%%',['[BATTERY_PERCENT]'],11,'#ffacc1d4',amb=125); f.xml('</Group>')
+    f.text(155,382,140,17,'BATTERY  %s%%',['[BATTERY_PERCENT]'],11,'#ffacc1d4',amb=125); f.xml('</Group>')
     gauge.alpha_composite(needle.rotate(-25.2,Image.Resampling.BICUBIC),(145,294))
     gauge.alpha_composite(text_img('6,432','corbel.ttf',13,(220,231,239),canvas_size=(112,17)),(169,351))
-    gauge.alpha_composite(text_img('BATTERY  76%','corbel.ttf',11,(172,193,212),canvas_size=(140,17)),(155,393)); f.export('Glass storm meter and live steps needle',gauge)
+    gauge.alpha_composite(text_img('BATTERY  76%','corbel.ttf',11,(172,193,212),canvas_size=(140,17)),(155,382))
+    moved=canvas(); moved.alpha_composite(gauge,(0,-16)); gauge=moved; f.export('Glass storm meter and live steps needle',gauge)
 
     hands=[]
     for name,length,width,angle in [('hour',124,25,304),('minute',165,18,48.053)]:

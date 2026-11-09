@@ -36,12 +36,12 @@ f.loop("g", NF, 12); f.export("Sky + sun + mountains + grid", fr[0])
 def render(ch):
     cw, chh = 74, 112; k = 3; m = Image.new("L", (cw * k, chh * k), 0); d = ImageDraw.Draw(m)
     if ch == ":": d.rectangle([cw * k * .42, chh * k * .32, cw * k * .56, chh * k * .42], fill=255); d.rectangle([cw * k * .42, chh * k * .6, cw * k * .56, chh * k * .7], fill=255)
-    else: d.text((cw * k / 2, chh * k / 2), ch, font=font("ariblk.ttf", 100 * k), fill=255, anchor="mm")
+    else: d.text((cw * k / 2, chh * k / 2), ch, font=font("ariblk.ttf", 80 * k), fill=255, anchor="mm")
     m = m.transform(m.size, Image.AFFINE, (1, .26, -.13 * chh * k, 0, 1, 0), Image.BICUBIC)
     fill = grad(cw * k, chh * k, [(0, (255, 255, 255)), (.42, (140, 230, 255)), (.5, (40, 20, 110)), (.56, (255, 90, 200)), (1, (255, 190, 120))]); body = canvas(cw * k, chh * k); body.paste(fill, (0, 0), m)
     edge = Image.fromarray(np.clip(np.asarray(m.filter(ImageFilter.MaxFilter(7)), "int16") - np.asarray(m, "int16"), 0, 255).astype("uint8")); neon = canvas(cw * k, chh * k); neon.paste(Image.new("RGBA", m.size, (255, 60, 210, 255)), (0, 0), edge); body.alpha_composite(neon)
     body = glow(body, 9 * k / 3, 1); return body.resize((cw, chh), Image.LANCZOS)
-w, h = cell_sets(f.dr, "t", render, 74, 112); pos = [(60, 66), (122, 66), (254, 66), (316, 66)]; colon = (188, 66)
+w, h = cell_sets(f.dr, "t", render, 74, 112); pos = [(100, 64), (148, 64), (228, 64), (276, 64)]; colon = (188, 64)
 f.xml(time_at("t", w, h, pos, colon=colon, amb=150)); tl = sim_time(f.dr, "t", w, h, pos, colon); f.export("Time chrome numerals", tl)
 # date: neon tube sign (flickers)
 sign = canvas(210, 40); ImageDraw.Draw(sign).rounded_rectangle([3, 3, 206, 36], radius=10, outline=(90, 240, 255, 255), width=3); sign = glow(sign, 4, 2); f.save("sign", sign)
@@ -51,9 +51,9 @@ sg = canvas(); sg.alpha_composite(sign, (120, 196)); sg.alpha_composite(text_img
 # steps = native ring around the sun, battery = fuel gauge
 f.xml(arc(110, 158, 230, 230, 135, "135+270*min(1,[STEP_COUNT]/max(1,[STEP_GOAL]))", "#ff5ff0ff", 6, track="#33ffffff"))
 bar = canvas(160, 14); ImageDraw.Draw(bar).rounded_rectangle([0, 0, 159, 13], radius=7, outline=(255, 120, 210, 255), width=2); f.save("fuel0", glow(bar, 2, 1)); fill = canvas(160, 14); ImageDraw.Draw(fill).rounded_rectangle([2, 2, 157, 11], radius=5, fill=(255, 120, 210, 255)); f.save("fuel1", glow(fill, 2, 1))
-f.img("fuel0", 145, 392, 160, 14); f.img("fuel1", 145, 392, 160, 14, pivot=(0, .5), tr=[("scaleX", "max(.02,[BATTERY_PERCENT]/100)")])
-f.text(100, 330, 250, 24, "%s steps  .  fuel %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 14, "#ffffd0f0", "BOLD")
-N.icon("msg", f.dr + "/ic_msg.png", (90, 240, 255), 40); N.icon("bell", f.dr + "/ic_bell.png", (255, 120, 210), 40); f.img("ic_msg", 172, 410, 40, 40, launch="MESSAGE"); f.img("ic_bell", 238, 410, 40, 40, launch="CALENDAR")
+f.img("fuel0", 145, 350, 160, 14); f.img("fuel1", 145, 350, 160, 14, pivot=(0, .5), tr=[("scaleX", "max(.02,[BATTERY_PERCENT]/100)")])
+f.text(100, 320, 250, 24, "%s steps  .  fuel %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 14, "#ffffd0f0", "BOLD")
+N.icon("msg", f.dr + "/ic_msg.png", (90, 240, 255), 40); N.icon("bell", f.dr + "/ic_bell.png", (255, 120, 210), 40); f.img("ic_msg", 184, 375, 28, 28, launch="MESSAGE"); f.img("ic_bell", 238, 375, 28, 28, launch="CALENDAR")
 # tap = TURBO: speed lines radiate from the horizon centre + a quick white-pink flash
 tb = []
 for i in range(14):

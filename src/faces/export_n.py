@@ -24,5 +24,6 @@ for fid, tag in FACES.items():
         elif el.tag == "PartAnimatedImage":
             si = el.find("SequenceImages"); th = si.get("thumbnail") if si is not None else None; p = find(dr, th) if th else None
             if p and el.get("name") not in ("react", "tap_fx") and not (el.get("name") or "").startswith("tap_"): add(th + " (frame 1)", p, el.get("x"), el.get("y"), el.get("width"), el.get("height"))
-    prev = Image.open(dr + "/preview.png").convert("RGB"); prev.save(d + "/preview.png")
+    capture = os.path.join(ROOT, "build/emulator-checks", fid + ".png")
+    prev = Image.open(capture if os.path.exists(capture) else dr + "/preview.png").convert("RGB").resize((450, 450), Image.LANCZOS); prev.save(d + "/preview.png")
     json.dump({"id": fid, "size": [450, 450], "layers": meta, "note": "AI-assisted layout, personal use only, NOT for Titan submission. Time/date text are live system text in the watch (not in this file)."}, open(d + "/layers.json", "w"), indent=1); print(fid, len(meta), "layers")

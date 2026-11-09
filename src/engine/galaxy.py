@@ -29,7 +29,7 @@ def dust_layer(path, n, seed, rmax=215, size=(1.2, 2.4), arms=2, twist=3.4, alph
     big = im.crop((0, 0, S * 3, S * 3)); a_ = big.split()[3]; hl = big.filter(ImageFilter.GaussianBlur(3)); hl.putalpha(hl.split()[3].point(lambda v: v // 2)); out = hl; out.alpha_composite(big); out.crop((0, 0, S * 3, S * 3)).resize((S, S), Image.LANCZOS).save(path)
 
 def planet(path, col, r=6, tail=70):  # a glowing dot at 12 o'clock on the rim + comet tail trailing counter-clockwise
-    sc = 3; im = Image.new("RGBA", (S * sc, S * sc), (0, 0, 0, 0)); d = ImageDraw.Draw(im); R = (C - 14) * sc
+    sc = 3; im = Image.new("RGBA", (S * sc, S * sc), (0, 0, 0, 0)); d = ImageDraw.Draw(im); R = (C - 64) * sc
     for k in range(tail):
         t = k / tail; a = -math.radians(t * 38) - math.pi / 2; x, y = C * sc + R * math.cos(a), C * sc + R * math.sin(a); s = (r * (1 - t * .75)) * sc
         d.ellipse([x - s, y - s, x + s, y + s], fill=col + (int(235 * (1 - t) ** 1.7),))
@@ -136,7 +136,7 @@ def build():
     planet(dr + "/pl_s.png", (120, 230, 255)); planet(dr + "/pl_m.png", (255, 205, 120), r=7, tail=40)
     dim_plate(dr + "/dim.png"); N.icon("msg", dr + "/ic_msg.png", (150, 220, 255), 44); N.icon("bell", dr + "/ic_bell.png", (255, 200, 140), 44)
     clip_shatter(base, dr, 40); clip_flight(base, dr, 44)
-    dw, dh = fx.digit_set(dr, "t", "Candara.ttf", 88, (255, 255, 255), glow=2.4, glow_col=(130, 170, 255))
+    dw, dh = fx.digit_set(dr, "t", "Candara.ttf", 76, (255, 255, 255), glow=2.4, glow_col=(130, 170, 255))
     G = lambda k: f'<Gyro x="clamp([ACCELEROMETER_ANGLE_X],-30,30)*{k}" y="clamp([ACCELEROMETER_ANGLE_Y],-30,30)*{-k}" />'
     def layer(name, spd, k, alpha=None):
         tr = f'<Transform target="angle" value={fx.A(f"(({N.TSEC}*{spd})%360)")} />'; al = f' alpha="{alpha}"' if alpha is not None else ""
@@ -152,10 +152,10 @@ def build():
              f'      <Variant mode="AMBIENT" target="alpha" value="0" />\n    </Group>\n')
     react = N.seq("sa", 40, 20, "sa00") + N.seq("sb", 44, 20, "sb00")
     body += f'    <PartAnimatedImage x="0" y="0" width="450" height="450" name="react"><AnimationController play="TAP" beforePlaying="HIDE" afterPlaying="HIDE" /><AnimatedImages change="TAP">{react}</AnimatedImages></PartAnimatedImage>\n'
-    body += N.pimg("dim", 0, 0, 450, 450) + fx.time_parts("t", dw, dh, 225, 312, gap=-24, amb=170)
-    body += fx.text(75, 52, 300, 28, "%s  %s  %s", ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"], 19, "#ffdbe8ff", "BOLD")
+    body += N.pimg("dim", 0, 0, 450, 450) + fx.time_parts("t", dw, dh, 225, 294, gap=-12, amb=170)
+    body += fx.text(75, 60, 300, 28, "%s  %s  %s", ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"], 19, "#ffdbe8ff", "BOLD")
     body += fx.text(75, 84, 300, 24, "%s steps  /  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 14, "#ff9fc4ff")
-    body += N.pimg("ic_msg", 150, 388, 44, 44, launch="MESSAGE") + N.pimg("ic_bell", 256, 388, 44, 44, launch="CALENDAR")
+    body += N.pimg("ic_msg", 160, 355, 36, 36, launch="MESSAGE") + N.pimg("ic_bell", 254, 355, 36, 36, launch="CALENDAR")
     return N.finish(wd, res, dr, 6, "Galaxy Warp", body, Image.open(dr + "/gal.png"))
 
 if __name__ == "__main__":

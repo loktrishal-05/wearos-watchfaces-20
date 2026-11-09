@@ -38,7 +38,7 @@ f.img("co_min",0,0,18,18,tr=[("x",mx+"-9"),("y",my+"-9")]); f.xml('</Group>')
 time=canvas(); d=ImageDraw.Draw(time); hp=points[10]; mp=(225+82*math.sin(8*math.tau/60),211-82*math.cos(8*math.tau/60)); d.line([hp,mp],fill=(210,208,255,187),width=1); over(time,star,(round(hp[0]-15),round(hp[1]-15))); over(time,minute,(round(mp[0]-9),round(mp[1]-9))); f.export("Live hour star minute star and joining line",time)
 comet=canvas(); d=ImageDraw.Draw(comet)
 for j in range(20):
-    a=-math.pi/2-j*.011; x=cx+177*math.cos(a); y=cy+177*math.sin(a); r=2.8-j*.1
+    a=-math.pi/2-j*.011; x=cx+160*math.cos(a); y=cy+160*math.sin(a); r=2.8-j*.1
     d.ellipse((x-r,y-r,x+r,y+r),fill=(150,221,255,int(235*(1-j/20))))
 f.save("co_comet",glow(comet,2)); f.xml('<Group x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="0" />')
 f.rot("co_comet",SEC_ANG,pivot=(.5,211/450)); f.xml('</Group>'); com=comet.rotate(-192,center=(225,211),resample=Image.BICUBIC); f.export("Orbiting seconds comet",com)
@@ -52,8 +52,8 @@ for i in range(5):
         L=canvas(20,20); local=[(px-x+10,py-y+10) for px,py in pts]; ImageDraw.Draw(L).polygon(local,fill=(222,194,255,255) if state else (83,76,113,200)); f.save(f"co_s{i}_{state}",L)
         f.img(f"co_s{i}_{state}",x-10,y-10,20,20,**({"alpha":0,"tr":[("alpha",f"([STEP_COUNT] >= max(1,[STEP_GOAL])*{i+1}/5) ? 255 : 0")]} if state else {}))
         if state==(1 if i<3 else 0): over(info,L,(x-10,y-10))
-f.text(115,384,220,22,"%s steps / %s%%",["[STEP_COUNT]","[BATTERY_PERCENT]"],12,"#ffb1aed3",amb=95); over(info,text_img("6,432 steps / 76%","segoeuil.ttf",12,(177,174,211),xy=(225,395))); f.export("Five progress stars and battery",info)
-N.icon("bell",f.dr+"/co_bell.png",(206,174,239),26); f.img("co_bell",212,41,26,26,launch="CALENDAR"); icon=canvas(); over(icon,Image.open(f.dr+"/co_bell.png"),(212,41)); f.export("Calendar launch",icon)
+f.text(115,374,220,22,"%s steps / %s%%",["[STEP_COUNT]","[BATTERY_PERCENT]"],12,"#ffb1aed3",amb=95); over(info,text_img("6,432 steps / 76%","segoeuil.ttf",12,(177,174,211),xy=(225,385))); f.export("Five progress stars and battery",info)
+N.icon("bell",f.dr+"/co_bell.png",(206,174,239),26); f.img("co_bell",212,50,26,26,launch="CALENDAR"); icon=canvas(); over(icon,Image.open(f.dr+"/co_bell.png"),(212,50)); f.export("Calendar launch",icon)
 preview=canvas()
 for _,im,xy in f.layers: over(preview,im,xy)
 assert len(points)==12 and len(frames)+16<=60

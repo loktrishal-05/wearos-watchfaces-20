@@ -1,14 +1,14 @@
 """Single source of truth for the per-design descriptions (used by the website and the README)."""
 FACES = [
  dict(id="A01_MeFilter", name="Me-Filter", group="Fun / character", badge="3 reactions (cycle)",
-  tagline="A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.",
+  tagline="A glossy 3D avatar that waves hello - like a 3D sticker on your wrist.",
   time="White camera-caption bar at the bottom (like a photo caption).", date="Yellow tilted sticker top-left.", info="Steps and battery as a small caption line, message + calendar shortcut icons.",
   touch="Each tap plays the next reaction: blown kiss with 3D hearts -> WOW cheer with stars -> heart-eyes behind the shades with confetti.",
   how="A real PBR 3D character (free Mixamo 'Michelle' glTF) is lit with image-based light plus key / rim / fill lights and rendered frame by frame in headless Chrome with three.js. The rig bones drive the wave, sway and cheer poses. A neon bokeh backdrop, white sticker outline, glass 'Hi!' bubble and 3D hearts are added in Python. 48 idle frames + 3 x 12 reaction frames become a looping animation and a tap sequence in the Watch Face Format XML.",
   tech="three.js, glTF, PBR, Playwright, Pillow, WFF AnimatedImages", credit="Avatar: Mixamo 'Michelle' (three.js examples)."),
  dict(id="A02_SynthwaveDrive", name="Synthwave Drive", group="Retro", badge="Turbo burst",
   tagline="80s neon sunset with a road grid that keeps moving toward the horizon.",
-  time="Chrome italic numerals (Arial Black, skewed) with a white-to-cyan-to-pink gradient and neon edge.", date="Flickering neon tube sign (alpha flicker driven by time expressions).", info="Steps = a native progress ring around the sun; battery = a pink fuel gauge; steps/fuel text.",
+  time="Chrome italic numerals (Lato Black, skewed) with a white-to-cyan-to-pink gradient and neon edge.", date="Flickering neon tube sign (alpha flicker driven by time expressions).", info="Steps = a native progress ring around the sun; battery = a pink fuel gauge; steps/fuel text.",
   touch="Tap = TURBO: 14 frames of speed lines radiating from the horizon plus a pink flash.",
   how="Everything is drawn by code: a gradient sky, a sun with slits that slide down each frame, two wire-frame mountain ranges and a perspective grid whose lines advance in a 16-frame loop. The numerals are rendered with a vertical chrome gradient and glow, then selected live by alpha expressions on the real time.",
   tech="numpy, Pillow, WFF PartDraw arcs, alpha expressions", credit=""),

@@ -41,4 +41,20 @@ R05 crops, grades, vignettes and animates the manta photograph. Experimental ree
 | SciPy (historical photo-avatar experiment) | BSD 3-Clause |
 | MediaPipe (historical photo-avatar experiment) | Apache 2.0 |
 
-Android SDK tools, the JDK, FFmpeg and Windows fonts are external build prerequisites, not relicensed project code. Fonts are rasterized into some sprites; no font files are included. Review installed-version license files before redistributing tools or source assets.
+Android SDK tools, the JDK and FFmpeg are external build prerequisites, not relicensed project code. Review installed-version license files before redistributing tools or source assets.
+
+## Fonts
+
+All bundled sprite fonts use the **SIL Open Font License 1.1**, which permits commercial use and redistribution subject to its terms. Source: [github.com/google/fonts](https://github.com/google/fonts). Full copyright and license texts accompany the fonts in [assets/fonts](assets/fonts/FONTS_LICENSES.md).
+
+| Family | License text |
+|---|---|
+| Barlow | [SIL OFL 1.1](assets/fonts/OFL-barlow.txt) |
+| Barlow Condensed | [SIL OFL 1.1](assets/fonts/OFL-barlowcondensed.txt) |
+| Lato | [SIL OFL 1.1](assets/fonts/OFL-lato.txt) |
+| Libre Baskerville | [SIL OFL 1.1](assets/fonts/OFL-librebaskerville.txt) |
+| Share Tech Mono | [SIL OFL 1.1](assets/fonts/OFL-sharetechmono.txt) |
+| Kalam | [SIL OFL 1.1](assets/fonts/OFL-kalam.txt) |
+| Varela Round | [SIL OFL 1.1](assets/fonts/OFL-varelaround.txt) |
+
+Windows fonts are no longer used. `assets/fonts_compat/` holds byte-identical copies of these OFL fonts under legacy filenames expected by the generators; the filenames do not name the actual families. Fonts are rasterized into sprites; the legacy R05 embedded mono font is Share Tech Mono. Hand-drawn bitmap digits remain original code patterns. Native WFF `SYNC_TO_DEVICE` and `MONOSPACE` text uses fonts supplied by Wear OS.

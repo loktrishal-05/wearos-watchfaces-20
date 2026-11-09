@@ -30,7 +30,7 @@ for f in FACES:
         ff("-ss", "2.45", "-t", "3.1", "-i", src, *enc, os.path.join(SITE, "videos", fid + "_tap1.mp4"))
         ff("-ss", "5.65", "-t", "3.2", "-i", src, *enc, os.path.join(SITE, "videos", fid + "_tap2.mp4"))
     # README gif: 6 s starting just before the first tap so the touch reaction is visible
-    pal = os.path.join(SITE, "_pal.png"); start = "2.0" if fid != "R10_ThunderSky" else "4"
+    pal = os.path.join(SITE, "_pal.png"); start = "2.0" if fid != "R10_ThunderSky" else "6"
     ff("-ss", start, "-t", "5", "-i", src, "-vf", "fps=10,scale=300:300:flags=lanczos,palettegen=max_colors=96", pal)
     ff("-ss", start, "-t", "5", "-i", src, "-i", pal, "-lavfi", "fps=10,scale=300:300:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4", os.path.join(SITE, "gifs", fid + ".gif"))
     print(fid, "ok", round(os.path.getsize(os.path.join(SITE, "gifs", fid + ".gif")) / 1e6, 2), "MB gif")

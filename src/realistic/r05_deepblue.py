@@ -53,10 +53,10 @@ def render(c):
     ImageDraw.Draw(im).text((cw / 2, ch / 2), c, font=font("bahnschrift.ttf", 92), fill=(240, 250, 255, 245), anchor="mm"); return im
 
 
-w, h = cell_sets(f.dr, "t", render, cw, ch); pos = [(80, 262), (138, 262), (254, 262), (312, 262)]; colon = (198, 262)
+w, h = cell_sets(f.dr, "t", render, cw, ch); pos = [(88, 256), (142, 256), (250, 256), (304, 256)]; colon = (198, 256)
 f.xml(time_at("t", w, h, pos, colon=colon, amb=200)); tl = sim_time(f.dr, "t", w, h, pos, colon); f.export("Time - clean white numerals", tl)
 # ---- date: one small line, no plate
 f.xml('    <PartText x="125" y="364" width="200" height="22"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" color="#ffe6f6ff" weight="NORMAL"><Template>%s  %s  %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Font></Text><Variant mode="AMBIENT" target="alpha" value="170" /></PartText>\n')
 dl = text_img("SAT  07  NOV", "bahnschrift.ttf", 15, (230, 246, 255), canvas_size=(200, 22)); dd = canvas(); dd.alpha_composite(dl, (125, 364)); f.export("Date line", dd)
-N.icon("bell", f"{f.dr}/ic_b.png", (210, 236, 250), 30); f.img("ic_b", 210, 396, 30, 30, launch="CALENDAR")
+N.icon("bell", f"{f.dr}/ic_b.png", (210, 236, 250), 30); f.img("ic_b", 210, 378, 30, 30, launch="CALENDAR")
 f.tap_fx(5); prev = base.copy(); [prev.alpha_composite(l) for l in (snf[3], tl, dd)]; print(f.finish(prev))

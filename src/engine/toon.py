@@ -57,7 +57,7 @@ def sparkle(c, cx, cy, s, col):
 # ------------------------------------------------------------------ Mochi, an original kitten
 FUR = rgb("#f7b56d"); FUR_D = rgb("#e58f48"); FUR_L = rgb("#ffd9a3"); WHITE = rgb("#fff6ea"); LINE = rgb("#7b4526"); PINK = rgb("#f6a3b3"); NOSE = rgb("#ef7f99"); EYE = rgb("#2a1a1c")
 def font(sz, bold=True):
-    for f in (os.path.join(os.environ.get("WINDIR", ""), "Fonts", "segoeuib.ttf"), os.path.join(os.environ.get("WINDIR", ""), "Fonts", "arialbd.ttf")):
+    for f in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts_compat", n) for n in ("segoeuib.ttf", "arialbd.ttf")):
         try: return ImageFont.truetype(f, sz * SS)
         except Exception: pass
     return ImageFont.load_default()

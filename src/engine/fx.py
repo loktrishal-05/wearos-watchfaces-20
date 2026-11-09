@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from xml.sax.saxutils import quoteattr
 A = quoteattr
-FONTS = os.path.join(os.environ.get("WINDIR", ""), "Fonts", "")
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts_compat", "")  # OFL fonts under legacy filenames
 
 def digit_set(draw, tag, font, size, col, glow=0.0, glow_col=None, stroke=0):
     """10 digit PNGs + colon in one cell size. returns (w, h)"""

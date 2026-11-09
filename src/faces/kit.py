@@ -1,7 +1,7 @@
 """KIT for the v2 watch faces (R01-R12 rebuilt, A01-A03 new). Personal project, WFF v2 (Wear OS 4/5, minSdk 34).
 RULES: every pixel is drawn by code (numpy / PIL). NO AI-generated images, no photos, no third-party art.
 Build with:  f = Face(1, "RainWindow");  ...  f.finish(preview_image)   -> APK in build/apks/, export layers in build/export/R01_RainWindow/
-Coordinates: watch canvas is 450x450, centre (225,225). Round display: keep important things inside radius ~205.
+Coordinates: watch canvas is 450x450, centre (225,225). Round display: keep important things inside radius 185.
 """
 import os, sys, math, shutil, json
 import numpy as np

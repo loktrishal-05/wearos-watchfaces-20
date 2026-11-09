@@ -6,7 +6,7 @@ Descriptions are generated from `src/realistic/faces_data.py`, the single source
 
 ![Me-Filter](../docs/images/A01_MeFilter.jpg)
 
-A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.
+A glossy 3D avatar that waves hello - like a 3D sticker on your wrist.
 
 **Time:** White camera-caption bar at the bottom (like a photo caption).
 
@@ -26,7 +26,7 @@ A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.
 
 80s neon sunset with a road grid that keeps moving toward the horizon.
 
-**Time:** Chrome italic numerals (Arial Black, skewed) with a white-to-cyan-to-pink gradient and neon edge.
+**Time:** Chrome italic numerals (Lato Black, skewed) with a white-to-cyan-to-pink gradient and neon edge.
 
 **Date:** Flickering neon tube sign (alpha flicker driven by time expressions).
 

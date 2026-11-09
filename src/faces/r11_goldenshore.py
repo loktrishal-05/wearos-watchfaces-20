@@ -45,7 +45,7 @@ divider = canvas(); d = ImageDraw.Draw(divider); d.line((139, 180, 311, 180), fi
 d.ellipse((222, 177, 228, 183), fill=(255, 229, 190))
 f.save("shore_horizon", divider); f.img("shore_horizon"); f.export("Time horizon divider", divider)
 for tag, col in (("shore_h", (255, 248, 233)), ("shore_m", (255, 211, 133))):
-    cell_sets(f.dr, tag, lambda c: text_img(c if c != ':' else '', "constan.ttf", 88, col, canvas_size=(61, 108)), 61, 108)
+    cell_sets(f.dr, tag, lambda c: text_img(c if c != ':' else '', "constan.ttf", 82, col, canvas_size=(61, 108)), 61, 108)
 hp, mp = [(164, 76), (225, 76)], [(164, 182), (225, 182)]
 f.xml(two_digit_at("shore_h", 61, 108, hp, "[HOUR_0_23]", amb=160))
 f.xml(two_digit_at("shore_m", 61, 108, mp, "[MINUTE]", amb=160))
@@ -68,8 +68,8 @@ for i in range(5):
     x = 132 + i * 38; f.img("shore_shell0", x, 353, 34, 30)
     f.img("shore_shell1", x, 353, 34, 30, alpha=0, tr=[("alpha", f"([STEP_COUNT]/max(1,[STEP_GOAL]) >= {(i+1)/5}) ? 255 : 0")])
     info.alpha_composite(shell(i < 3), (x, 353))
-f.xml('</Group>'); f.text(125, 389, 200, 22, "BATTERY  %s%%", ["[BATTERY_PERCENT]"], 13, "#ffe6cba3", amb=140)
-info.alpha_composite(text_img("BATTERY  76%", "constan.ttf", 13, (230, 203, 163), canvas_size=(200, 22)), (125, 389)); f.export("Five seashell steps and battery", info)
+f.xml('</Group>'); f.text(125, 377, 200, 22, "BATTERY  %s%%", ["[BATTERY_PERCENT]"], 13, "#ffe6cba3", amb=140)
+info.alpha_composite(text_img("BATTERY  76%", "constan.ttf", 13, (230, 203, 163), canvas_size=(200, 22)), (125, 377)); f.export("Five seashell steps and battery", info)
 N.icon("msg", f"{f.dr}/shore_message.png", (255, 214, 151), 30); f.img("shore_message", 316, 303, 30, 30, launch="MESSAGE")
 icon = canvas(); icon.alpha_composite(Image.open(f"{f.dr}/shore_message.png"), (316, 303)); f.export("Tappable message", icon)
 preview = bg.copy()

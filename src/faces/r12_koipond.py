@@ -124,9 +124,9 @@ stones = canvas(); f.xml('<Group name="pebble_steps"><Variant mode="AMBIENT" tar
 for filled in (False, True):
     im = canvas(27, 20); d = ImageDraw.Draw(im); d.ellipse((1, 3, 26, 19), fill=(170, 190, 158) if filled else (45, 65, 65)); d.arc((4, 5, 23, 18), 195, 285, fill=(212, 222, 189) if filled else (77, 94, 87), width=1); f.save(f"koi_stone{int(filled)}", im)
 for i in range(5):
-    x = 148+i*32; f.img("koi_stone0", x, 379, 27, 20); f.img("koi_stone1", x, 379, 27, 20, alpha=0, tr=[("alpha", f"([STEP_COUNT]/max(1,[STEP_GOAL]) >= {(i+1)/5}) ? 255 : 0")]); stones.alpha_composite(Image.open(f"{f.dr}/koi_stone{int(i<3)}.png"), (x, 379))
-f.xml('</Group>'); f.text(130, 406, 190, 18, "%s%% battery", ["[BATTERY_PERCENT]"], 11, "#ffaebfa8", amb=130)
-stones.alpha_composite(text_img("76% battery", "corbel.ttf", 11, (174, 191, 168), canvas_size=(190, 18)), (130, 406)); f.export("Five step pebbles and battery", stones)
+    x = 148+i*32; f.img("koi_stone0", x, 365, 27, 20); f.img("koi_stone1", x, 365, 27, 20, alpha=0, tr=[("alpha", f"([STEP_COUNT]/max(1,[STEP_GOAL]) >= {(i+1)/5}) ? 255 : 0")]); stones.alpha_composite(Image.open(f"{f.dr}/koi_stone{int(i<3)}.png"), (x, 365))
+f.xml('</Group>'); f.text(130, 384, 190, 18, "%s%% battery", ["[BATTERY_PERCENT]"], 11, "#ffaebfa8", amb=130)
+stones.alpha_composite(text_img("76% battery", "corbel.ttf", 11, (174, 191, 168), canvas_size=(190, 18)), (130, 384)); f.export("Five step pebbles and battery", stones)
 N.icon("bell", f"{f.dr}/koi_calendar.png", (212, 183, 158), 28); f.img("koi_calendar", 319, 320, 28, 28, launch="CALENDAR")
 icon = canvas(); icon.alpha_composite(Image.open(f"{f.dr}/koi_calendar.png"), (319, 320)); f.export("Tappable calendar", icon)
 preview = bg.copy()

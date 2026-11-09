@@ -43,7 +43,7 @@ for j, (seed, sp, y0, al) in enumerate([(31, 5, 205, .22), (32, 11, 250, .26)]):
 mp = canvas(); mp.alpha_composite(w2.crop((0, 0, 450, 140)), (0, 205)); f.export("Drifting mist", mp)
 
 # ---- sun-dial arc: brass tube (3D shaded) + tick studs
-cx, cy, R = 225, 225, 168; m = Image.new("L", (S * 2, S * 2), 0); md = ImageDraw.Draw(m)
+cx, cy, R = 225, 225, 142; m = Image.new("L", (S * 2, S * 2), 0); md = ImageDraw.Draw(m)
 md.arc([2 * (cx - R), 2 * (cy - R), 2 * (cx + R), 2 * (cy + R)], 180, 360, fill=255, width=14); mk = m.resize((S, S), Image.LANCZOS)
 brass = shade3d(mk, depth=6, bevel=3.2, base=(205, 160, 78), spec=1.1, shin=26, rim=(255, 225, 150), env=(1, .9, .7)); arcim = contact_shadow(mk, 2, 5, 4, .6); arcim.alpha_composite(brass)
 studs = canvas()
@@ -99,10 +99,10 @@ def slab(lit, wd, ht):
 
 G = canvas()
 for i in range(8):
-    wd, ht = 20, 10 + i * 4; x = 128 + i * 24; y = 388 - ht
+    wd, ht = 20, 10 + i * 4; x = 128 + i * 24; y = 370 - ht
     for lit in (0, 1): f.save(f"st{i}{lit}", slab(lit, wd, ht))
     f.img(f"st{i}0", x - 6, y - 6, wd + 12, ht + 12); f.img(f"st{i}1", x - 6, y - 6, wd + 12, ht + 12, alpha=0, tr=[("alpha", f"([STEP_COUNT] >= max(1,[STEP_GOAL])*{i + .5}/8) ? 255 : 0")]); G.alpha_composite(slab(i < 5, wd, ht), (x - 6, y - 6))
 f.export("Steps - rice terrace glass slabs", G)
-f.text(150, 394, 150, 20, "%s steps  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 12, "#ffd4ecd6", amb=120)
+f.text(120, 376, 210, 20, "%s steps  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 12, "#ffd4ecd6", amb=120)
 N.icon("bell", f"{f.dr}/ic_b.png", (226, 245, 214), 34); f.img("ic_b", 330, 250, 34, 34, launch="CALENDAR")
 f.tap_fx(2); prev = base.copy(); [prev.alpha_composite(l) for l in (rf[3], mp, arcim, oprev, tl, dl, G)]; print(f.finish(prev))

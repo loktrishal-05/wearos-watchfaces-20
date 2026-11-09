@@ -27,6 +27,6 @@ react = "".join(seq("r" + k, 12, 10, "r" + k + "00") for k in "abcd")
 body = (f'    <PartImage x="0" y="0" width="450" height="450"><Image resource="bg" /></PartImage>\n'
         f'    <PartAnimatedImage x="{X0}" y="{Y0}" width="{S}" height="{S}" name="idle"><AnimationController play="ON_VISIBLE" repeat="TRUE" />{seq("idle", 12, 6, "idle00")}</PartAnimatedImage>\n'
         f'    <PartAnimatedImage x="{X0}" y="{Y0}" width="{S}" height="{S}" name="react"><AnimationController play="TAP" beforePlaying="HIDE" afterPlaying="HIDE" /><AnimatedImages change="TAP">{react}</AnimatedImages></PartAnimatedImage>\n'
-        + fx.time_parts("t", dw, dh, 225, 92, gap=0))
+        + fx.time_parts("t", dw, dh, 225, 112, gap=0))
 open(res + "/raw/watchface.xml", "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="utf-8"?>\n<WatchFace width="450" height="450">\n  <Metadata key="PREVIEW_TIME" value="10:08:32" />\n  <Scene backgroundColor="#ff000000">\n{body}  </Scene>\n</WatchFace>\n')
 print(P.package(wd, "com.nightglass.n02", "N02 Mochi Kitten", os.path.join(ROOT, "build/apks", "N02_Mochi.apk"), 2, 34))

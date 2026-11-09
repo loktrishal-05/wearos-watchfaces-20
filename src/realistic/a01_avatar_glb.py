@@ -73,16 +73,16 @@ if __name__ == "__main__":
         seqs += N.seq(f"r{nm}", 12, 12)
     AV.close()
     f.xml(f'    <PartAnimatedImage x="0" y="0" width="450" height="450" name="react"><AnimationController play="TAP" beforePlaying="HIDE" afterPlaying="HIDE" /><AnimatedImages change="TAP">{seqs}</AnimatedImages></PartAnimatedImage>\n')
-    band = canvas(); ImageDraw.Draw(band).rectangle([0, 322, 450, 384], fill=(0, 0, 0, 120)); f.save("band", band); f.img("band"); f.export("Caption bar", band)
+    band = canvas(); ImageDraw.Draw(band).rectangle([0, 298, 450, 360], fill=(0, 0, 0, 120)); f.save("band", band); f.img("band"); f.export("Caption bar", band)
 
     def render(ch):
         cw, chh = 46, 62; im = canvas(cw, chh); d = ImageDraw.Draw(im)
         if ch == ":": d.ellipse([19, 18, 27, 26], fill=(255, 255, 255, 255)); d.ellipse([19, 38, 27, 46], fill=(255, 255, 255, 255)); return im
         sh = canvas(cw, chh); ImageDraw.Draw(sh).text((cw / 2 + 1, chh / 2 + 3), ch, font=font("arlrdbd.ttf", 54), fill=(0, 0, 0, 150), anchor="mm"); im.alpha_composite(blur(sh, 2)); d.text((cw / 2, chh / 2), ch, font=font("arlrdbd.ttf", 54), fill=(255, 255, 255, 255), anchor="mm"); return im
-    w, h = cell_sets(f.dr, "t", render, 46, 62); pos = [(128, 322), (168, 322), (240, 322), (280, 322)]; colon = (204, 322); f.xml(time_at("t", w, h, pos, colon=colon, amb=150)); tl = sim_time(f.dr, "t", w, h, pos, colon); f.export("Time (caption bar)", tl)
-    pill = canvas(130, 40); ImageDraw.Draw(pill).rounded_rectangle([2, 2, 128, 38], radius=19, fill=(255, 225, 90, 255), outline=(255, 255, 255, 255), width=3); pill = glow(pill.rotate(8, expand=True, resample=Image.BICUBIC), 2, 1); f.save("pill", pill); f.img("pill", 34, 70, pill.width, pill.height)
-    f.xml('    <PartText x="36" y="72" width="130" height="38" pivotX="0.5" pivotY="0.5"><Transform target="angle" value="-8" /><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="17" color="#ff3a1560" weight="BOLD"><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Font></Text><Variant mode="AMBIENT" target="alpha" value="120" /></PartText>\n')
-    dd = canvas(); dd.alpha_composite(pill, (34, 70)); dd.alpha_composite(text_img("SAT 07 NOV", "arialbd.ttf", 17, (58, 21, 96), canvas_size=(130, 38)).rotate(8, expand=True), (36, 72)); f.export("Date sticker", dd)
-    f.text(100, 388, 250, 24, "%s steps  /  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 15, "#ffffffff", "BOLD")
-    N.icon("msg", f.dr + "/ic_msg.png", (255, 120, 210), 42); N.icon("bell", f.dr + "/ic_bell.png", (255, 225, 90), 42); f.img("ic_msg", 170, 400, 42, 42, launch="MESSAGE"); f.img("ic_bell", 238, 400, 42, 42, launch="CALENDAR")
+    w, h = cell_sets(f.dr, "t", render, 46, 62); pos = [(128, 298), (168, 298), (240, 298), (280, 298)]; colon = (204, 298); f.xml(time_at("t", w, h, pos, colon=colon, amb=150)); tl = sim_time(f.dr, "t", w, h, pos, colon); f.export("Time (caption bar)", tl)
+    pill = canvas(130, 40); ImageDraw.Draw(pill).rounded_rectangle([2, 2, 128, 38], radius=19, fill=(255, 225, 90, 255), outline=(255, 255, 255, 255), width=3); pill = glow(pill.rotate(8, expand=True, resample=Image.BICUBIC), 2, 1); f.save("pill", pill); f.img("pill", 88, 104, pill.width, pill.height)
+    f.xml('    <PartText x="90" y="106" width="130" height="38" pivotX="0.5" pivotY="0.5"><Transform target="angle" value="-8" /><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="17" color="#ff3a1560" weight="BOLD"><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Font></Text><Variant mode="AMBIENT" target="alpha" value="120" /></PartText>\n')
+    dd = canvas(); dd.alpha_composite(pill, (88, 104)); dd.alpha_composite(text_img("SAT 07 NOV", "arialbd.ttf", 17, (58, 21, 96), canvas_size=(130, 38)).rotate(8, expand=True), (90, 106)); f.export("Date sticker", dd)
+    f.text(100, 355, 250, 20, "%s steps  /  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 14, "#ffffffff", "BOLD")
+    N.icon("msg", f.dr + "/ic_msg.png", (255, 120, 210), 42); N.icon("bell", f.dr + "/ic_bell.png", (255, 225, 90), 42); f.img("ic_msg", 174, 370, 32, 32, launch="MESSAGE"); f.img("ic_bell", 244, 370, 32, 32, launch="CALENDAR")
     prev = idle_fr[0].convert("RGBA"); [prev.alpha_composite(l) for l in (band, tl, dd)]; print(f.finish(prev))

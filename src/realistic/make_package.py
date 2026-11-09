@@ -74,7 +74,7 @@ def psd_with_mockup(fid, lay, flat, path, capture=False):
 
 def label(im, text, w=420):
     can = Image.new("RGB", (w, w + 44), (16, 17, 24)); can.paste(im.resize((w, w), Image.LANCZOS), (0, 0)); d = ImageDraw.Draw(can)
-    try: f = ImageFont.truetype(os.path.join(os.environ.get("WINDIR", ""), "Fonts", "segoeuib.ttf"), 20)
+    try: f = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts_compat", "segoeuib.ttf"), 20)
     except Exception: f = ImageFont.load_default()
     d.text((w / 2, w + 22), text, font=f, fill=(235, 238, 248), anchor="mm"); return can
 

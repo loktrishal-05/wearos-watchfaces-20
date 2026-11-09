@@ -52,7 +52,7 @@ def aurora():
     body += tap_anim("sm", n, 14, 65, 65, 320, 320) + fx.time_parts("t", dw, dh, 225, 170, gap=0, amb=150)
     body += fx.text(75, 232, 300, 28, "%s  %s %s", ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"], 19, "#ffd9f0ff", "BOLD")
     body += fx.text(75, 300, 300, 24, "%s steps", ["[STEP_COUNT]"], 15, "#ff9fe8ff") + fx.text(75, 322, 300, 24, "battery %s%%", ["[BATTERY_PERCENT]"], 15, "#ffffc4e8")
-    body += pimg("ic_msg", 120, 372, 60, 60, launch="MESSAGE") + pimg("ic_bell", 195, 380, 60, 60, launch="CALENDAR") + pimg("ic_phone", 270, 372, 60, 60, launch="PHONE")
+    body += pimg("ic_msg", 145, 350, 40, 40, launch="MESSAGE") + pimg("ic_bell", 205, 350, 40, 40, launch="CALENDAR") + pimg("ic_phone", 265, 350, 40, 40, launch="PHONE")
     return finish(wd, res, dr, 1, "Aurora Smoke", body, Image.open(f"{dr}/wave1.png").crop((225, 0, 675, 450)).convert("RGB"))
 
 # ======================================================= N03 NOVA (assistant-style HUD)
@@ -87,9 +87,9 @@ def nova():
         cond = f"(([HOUR_0_23] >= {lo % 24} && [HOUR_0_23] < {hi % 24}) || ({hi} > 24 && ([HOUR_0_23] >= {lo} || [HOUR_0_23] < {hi - 24}))) ? 255 : 0" if hi > 24 else f"([HOUR_0_23] >= {lo} && [HOUR_0_23] < {hi}) ? 255 : 0"
         body += pimg(f"g{k}", 135, 100, 180, 22, tr=[("alpha", cond)], alpha=0)
     body += fx.time_parts("t", dw, dh, 225, 190, gap=-6, amb=150)
-    for i in range(21): body += pimg("bar", 120 + i * 10, 262, 8, 70, tr=[("scaleY", f"0.12 + 0.88*abs(sin({TSEC}*{1.3 + (i % 5) * .45:.2f} + {i * .7:.2f}))*(0.55 + 0.45*sin({TSEC}*0.9 + {i * .31:.2f}))")], pivot=(.5, .5))
-    body += fx.text(80, 340, 290, 24, "%s  %s %s", ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"], 17, "#ffbfeaff", "BOLD") + fx.text(95, 358, 130, 22, "STEPS %s", ["[STEP_COUNT]"], 13, "#ff6fd8ff") + fx.text(225, 358, 130, 22, "PWR %s%%", ["[BATTERY_PERCENT]"], 13, "#ffff7fd0")
-    body += pimg("ic_msg", 150, 392, 50, 50, launch="MESSAGE") + pimg("ic_bell", 250, 392, 50, 50, launch="CALENDAR")
+    for i in range(21): body += pimg("bar", 120 + i * 10, 250, 8, 52, tr=[("scaleY", f"0.12 + 0.88*abs(sin({TSEC}*{1.3 + (i % 5) * .45:.2f} + {i * .7:.2f}))*(0.55 + 0.45*sin({TSEC}*0.9 + {i * .31:.2f}))")], pivot=(.5, .5))
+    body += fx.text(80, 306, 290, 24, "%s  %s %s", ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"], 17, "#ffbfeaff", "BOLD") + fx.text(95, 333, 130, 22, "STEPS %s", ["[STEP_COUNT]"], 13, "#ff6fd8ff") + fx.text(225, 333, 130, 22, "PWR %s%%", ["[BATTERY_PERCENT]"], 13, "#ffff7fd0")
+    body += pimg("ic_msg", 170, 360, 40, 40, launch="MESSAGE") + pimg("ic_bell", 240, 360, 40, 40, launch="CALENDAR")
     body += tap_anim("ls", n, 14, 0, 0, 450, 450) + f'    <PartImage x="150" y="305" width="150" height="25" alpha="0"><Image resource="listen" /></PartImage>\n'
     return finish(wd, res, dr, 3, "Nova HUD", body, Image.open(dr + "/bg.png"))
 
@@ -125,7 +125,7 @@ def orbit():
     for _ in range(150): x, y = rng.uniform(0, S, 2); v = int(rng.uniform(70, 230)); d.point((x, y), fill=(v, v, min(255, v + 25)))
     bg.save(dr + "/bg.png")
     rings = Image.new("RGBA", (S * sc, S * sc), (0, 0, 0, 0)); d = ImageDraw.Draw(rings)
-    for r, a in ((128, 90), (178, 90), (214, 70)): d.ellipse([(225 - r) * sc, (225 - r) * sc, (225 + r) * sc, (225 + r) * sc], outline=(160, 190, 255, a), width=2 * sc)
+    for r, a in ((104, 90), (132, 90), (158, 90), (214, 70)): d.ellipse([(225 - r) * sc, (225 - r) * sc, (225 + r) * sc, (225 + r) * sc], outline=(160, 190, 255, a), width=2 * sc)
     rings.resize((S, S), Image.LANCZOS).save(dr + "/rings.png")
     def planet(name, r, pr, col, ringed=False, dot_glow=14):
         im = Image.new("RGBA", (S * sc, S * sc), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx, cy = 225 * sc, (225 - r) * sc
@@ -134,7 +134,7 @@ def orbit():
         for k in range(int(pr * sc), 0, -2):  # shaded sphere
             t = k / (pr * sc); sh = .45 + .55 * (1 - t); d.ellipse([cx - k + (1 - t) * pr * sc * .35, cy - k + (1 - t) * pr * sc * .35, cx + k + (1 - t) * pr * sc * .35, cy + k + (1 - t) * pr * sc * .35], fill=tuple(int(c * sh) for c in col) + (255,))
         im.resize((S, S), Image.LANCZOS).save(f"{dr}/{name}.png")
-    planet("pHour", 128, 17, (255, 170, 80), True); planet("pMin", 178, 11, (90, 200, 255)); planet("pSec", 214, 5, (255, 255, 255), dot_glow=7)
+    planet("pHour", 104, 17, (255, 170, 80), True); planet("pMin", 132, 11, (90, 200, 255)); planet("pSec", 158, 5, (255, 255, 255), dot_glow=7)
     n = 12
     for i, f in enumerate(fx.smoke_frames(n, 450, [(255, 220, 120), (120, 200, 255), (255, 140, 220)], seed=11)): f.save(f"{dr}/sp{i:02d}.png")
     dw, dh = fx.digit_set(dr, "t", "bahnschrift.ttf", 60, (240, 245, 255), glow=2, glow_col=(120, 160, 255))

@@ -74,14 +74,14 @@ im = text_img("7 november", "georgiai.ttf", 15, (179, 200, 218), xy=(225, 250));
 prints = canvas()
 f.xml('<Group x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="120" />')
 for i in range(10):
-    x = 170+i*11; y = 389-i*4 + (i%2)*11; sp = canvas(10, 17); d = ImageDraw.Draw(sp)
+    x = 170+i*11; y = 354-i*4 + (i%2)*11; sp = canvas(10, 17); d = ImageDraw.Draw(sp)
     d.ellipse((2, 1, 7, 9), fill=(34, 62, 85, 255)); d.ellipse((3, 12, 7, 15), fill=(34, 62, 85, 255)); sp = sp.rotate(-25 if i%2 else 18)
     f.save(f"r03_print{i}", sp); f.img(f"r03_print{i}", x, y, 10, 17, alpha=0, tr=[("alpha", f"min(1,[STEP_COUNT]/max(1,[STEP_GOAL])) >= {(i+1)/10} ? 255 : 0")])
     if i < 6: prints.alpha_composite(sp, (x, y))
 f.xml('</Group>')
 f.export("Footprint steps trail", prints); preview.alpha_composite(prints)
-f.text(135, 408, 180, 20, "%s steps · %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 12, "#ffdce6eb")
-im = text_img("6,432 steps · 76%", "corbel.ttf", 12, (220, 230, 235), xy=(225, 417)); f.export("Steps and battery", im); preview.alpha_composite(im)
+f.text(135, 376, 180, 20, "%s steps · %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 12, "#ffdce6eb")
+im = text_img("6,432 steps · 76%", "corbel.ttf", 12, (220, 230, 235), xy=(225, 386)); f.export("Steps and battery", im); preview.alpha_composite(im)
 N.icon("bell", f.dr+"/r03_calendar.png", (233, 204, 153), 26); f.img("r03_calendar", 300, 326, 26, 26, launch="CALENDAR")
 im = canvas(); im.alpha_composite(Image.open(f.dr+"/r03_calendar.png"), (300, 326)); f.export("Calendar shortcut", im); preview.alpha_composite(im)
 f.tap_fx(3); ET.fromstring('<Scene>'+f.body+'</Scene>'); assert 16*2+16 <= 60

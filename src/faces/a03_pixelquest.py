@@ -60,7 +60,8 @@ def _cell(ch):
     base = Image.new("RGBA", (w, h), (0, 0, 0, 0)); base.alpha_composite(pixfont(ch, size, scale, (255, 220, 70) if ch != ":" else (255, 255, 255)).crop((0, 0, w, h)), (0, 0)); return base
 cell_sets(f.dr, "t", _cell, w, h)
 pos = [(66 + k * (w - 6) + (14 if k >= 2 else 0), 60) for k in range(4)]; colon = (66 + 2 * (w - 6) + 14 - (w - 6) // 2 + 4, 60)
-pos = [(70, 58), (70 + w - 8, 58), (70 + 2 * (w - 8) + 24, 58), (70 + 3 * (w - 8) + 24, 58)]; colon = (70 + 2 * (w - 8) + 8 - w // 2 + 6, 58)
+x0 = 225 - 2 * w
+pos = [(x0, 64), (x0 + w - 8, 64), (x0 + 2 * (w - 8) + 24, 64), (x0 + 3 * (w - 8) + 24, 64)]; colon = (x0 + 2 * (w - 8) + 8 - w // 2 + 6, 64)
 f.xml(time_at("t", w, h, pos, colon=colon, amb=150)); tl = sim_time(f.dr, "t", w, h, pos, colon); f.export("Time (score)", tl)
 # date as a pixel caption: weekday sprite / day digits / month sprite
 DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]; MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -68,7 +69,7 @@ def word(txt, sc=3):
     ims = [pixfont(c, 10, sc, (255, 255, 255)) for c in txt]; W = sum(i.width - sc for i in ims) + sc; I = Image.new("RGBA", (W, ims[0].height), (0, 0, 0, 0)); x = 0
     for i in ims: I.alpha_composite(i, (x, 0)); x += i.width - sc
     return I
-ww = word("MMM"); WW, HH = ww.size; xs = 225 - WW - 34; DX = xs; DATE_Y = 122
+ww = word("MMM"); WW, HH = ww.size; xs = 225 - WW - 34; DX = xs; DATE_Y = 152
 for k, t in enumerate(DAYS):
     f.save(f"dw{k}", word(t).resize((WW, HH))); f.img(f"dw{k}", xs, DATE_Y, WW, HH, alpha=0, tr=[("alpha", f"([DAY_OF_WEEK] == {k + 1}) ? 255 : 0")])
 for k, t in enumerate(MON): f.save(f"mw{k}", word(t).resize((WW, HH))); f.img(f"mw{k}", 225 + 34, DATE_Y, WW, HH, alpha=0, tr=[("alpha", f"([MONTH] == {k + 1}) ? 255 : 0")])
@@ -77,17 +78,17 @@ dw_, dh_ = Image.open(f.dr + "/dd0.png").size
 f.xml(two_digit_at("dd", dw_, dh_, [(225 - dw_ + 2, DATE_Y), (225 + 2 - 2, DATE_Y)], "[DAY]", amb=0).replace('value="0"', 'value="120"'))
 dl = canvas(); dl.alpha_composite(word("SAT"), (xs, DATE_Y)); dl.alpha_composite(word("07"), (225 - 18, DATE_Y)); dl.alpha_composite(word("NOV"), (225 + 34, DATE_Y)); f.export("Date (pixel caption)", dl)
 # steps = coins (5 digits, leading zeros) with a spinning coin; battery = hearts (5 lives)
-f.save("coin0", sprite(COIN[0], 4)); f.save("coin1", sprite(COIN[1], 4)); f.xml('    <PartAnimatedImage x="116" y="334" width="32" height="32"><AnimationController play="ON_VISIBLE" repeat="TRUE" /><SequenceImages frameRate="4" thumbnail="coin0"><Image resource="coin0" /><Image resource="coin1" /></SequenceImages></PartAnimatedImage>\n')
+f.save("coin0", sprite(COIN[0], 4)); f.save("coin1", sprite(COIN[1], 4)); f.xml('    <PartAnimatedImage x="116" y="304" width="32" height="32"><AnimationController play="ON_VISIBLE" repeat="TRUE" /><SequenceImages frameRate="4" thumbnail="coin0"><Image resource="coin0" /><Image resource="coin1" /></SequenceImages></PartAnimatedImage>\n')
 for d in range(10): f.save(f"cd{d}", pixfont(str(d), 12, 3, (255, 255, 255)))
 cw_, ch_ = Image.open(f.dr + "/cd0.png").size; cx0 = 160
 for k in range(5):
     p = 10 ** (4 - k)
-    for d in range(10): f.img(f"cd{d}", cx0 + k * (cw_ - 4), 332, cw_, ch_, alpha=0, tr=[("alpha", f"(floor([STEP_COUNT]/{p})%10 == {d}) ? 255 : 0")])
-f.save("hf", sprite(HEART, 4)); f.save("he", sprite(HEART_E, 4)); hw = 40
+    for d in range(10): f.img(f"cd{d}", cx0 + k * (cw_ - 4), 302, cw_, ch_, alpha=0, tr=[("alpha", f"(floor([STEP_COUNT]/{p})%10 == {d}) ? 255 : 0")])
+f.save("hf", sprite(HEART, 4)); f.save("he", sprite(HEART_E, 4)); hw = 36
 for k in range(5):
-    x = 112 + k * 46; f.img("he", x, 376, hw, 32); f.img("hf", x, 376, hw, 32, alpha=0, tr=[("alpha", f"([BATTERY_PERCENT] > {k * 20}) ? 255 : 0")])
-st = canvas(); st.alpha_composite(Image.open(f.dr + "/coin0.png"), (116, 334)); [st.alpha_composite(pixfont(c, 12, 3, (255, 255, 255)), (cx0 + k * (cw_ - 4), 332)) for k, c in enumerate("00432")]
-[st.alpha_composite(Image.open(f.dr + ("/hf.png" if k < 4 else "/he.png")), (112 + k * 46, 376)) for k in range(5)]; f.export("Coins + hearts", st)
+    x = 120 + k * 44; f.img("he", x, 342, hw, 28); f.img("hf", x, 342, hw, 28, alpha=0, tr=[("alpha", f"([BATTERY_PERCENT] > {k * 20}) ? 255 : 0")])
+st = canvas(); st.alpha_composite(Image.open(f.dr + "/coin0.png"), (116, 304)); [st.alpha_composite(pixfont(c, 12, 3, (255, 255, 255)), (cx0 + k * (cw_ - 4), 302)) for k, c in enumerate("00432")]
+[st.alpha_composite(Image.open(f.dr + ("/hf.png" if k < 4 else "/he.png")).resize((36,28), Image.NEAREST), (120 + k * 44, 342)) for k in range(5)]; f.export("Coins + hearts", st)
 def pix_icon(kind, col, name):
     N.icon(kind, f.dr + "/_i.png", col, 48); im = Image.open(f.dr + "/_i.png").convert("RGBA").resize((12, 12), Image.BOX); a = im.split()[3].point(lambda v: 255 if v > 90 else 0); im.putalpha(a); f.save(name, im.resize((48, 48), Image.NEAREST))
 # tap = LEVEL UP: coin shower + pixel fireworks + banner
@@ -116,6 +117,6 @@ f.tap("lv", 14, 14)
 pb = Image.new("RGBA", (16, 11), (0, 0, 0, 0)); pd = ImageDraw.Draw(pb); pd.rectangle([1, 0, 14, 10], fill=(24, 120, 60, 255)); pd.rectangle([0, 1, 15, 9], fill=(24, 120, 60, 255)); pd.rectangle([2, 1, 13, 8], fill=(70, 220, 110, 255)); pd.rectangle([2, 8, 13, 8], fill=(40, 170, 80, 255))
 for k in range(5): pd.line([(6 + k * 0, 2 + k), (6 + 0, 2 + k)], fill=(255, 255, 255, 255)); pd.line([(6, 2 + k), (6 + min(k, 4 - k), 2 + k)], fill=(255, 255, 255, 255))
 for r_, w_ in enumerate((1, 2, 3, 4, 3, 2, 1)): pd.line([(6, 2 + r_), (6 + w_ - 1, 2 + r_)], fill=(255, 255, 255, 255))
-f.save("ic_play", pb.resize((64, 44), Image.NEAREST)); f.img("ic_play", 193, 396, 64, 44, launch="com.nightglass.pixelquestgame/com.nightglass.pixelquestgame.GameActivity")
-pix_icon("bell", (255, 214, 70), "ic_bell"); f.img("ic_bell", 278, 404, 36, 36, launch="CALENDAR"); pix_icon("msg", (110, 220, 255), "ic_msg"); f.img("ic_msg", 136, 404, 36, 36, launch="MESSAGE")
+f.save("ic_play", pb.resize((64, 44), Image.NEAREST)); f.img("ic_play", 193, 370, 64, 34, launch="com.nightglass.pixelquestgame/com.nightglass.pixelquestgame.GameActivity")
+pix_icon("bell", (255, 214, 70), "ic_bell"); f.img("ic_bell", 262, 370, 28, 28, launch="CALENDAR"); pix_icon("msg", (110, 220, 255), "ic_msg"); f.img("ic_msg", 160, 370, 28, 28, launch="MESSAGE")
 prev = fr[0].convert("RGBA"); [prev.alpha_composite(l) for l in (hl, tl, dl, st)]; print(f.finish(prev))

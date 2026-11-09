@@ -63,11 +63,11 @@ for i in range(24):
         d.line([(x, y - 70 * t), (x, y)], fill=(210, 232, 255, 45), width=2); sp = lens(bg, x, y, r); L.alpha_composite(sp, (int(x - r), int(y - r)))
     f_.save(f"sl{i:02d}", L, lossy=True, q=85); fr.append(L)
 f_.loop("sl", 24, 8); f_.export("Sliding drops (frame 12)", fr[12])
-w, h = numerals(); pos = [(100, 34), (196, 34), (166, 180), (262, 180)]
+w, h = numerals(); pos = [(100, 48), (196, 48), (166, 180), (262, 180)]
 f_.xml(time_at("t", w, h, pos, amb=150)); tl = sim_time(f_.dr, "t", w, h, pos, None); f_.export("Time - frosted numerals", tl)
 # date written on the glass, sideways on the right
-f_.xml('    <PartText x="278" y="213" width="220" height="30" pivotX="0.5" pivotY="0.5"><Transform target="angle" value="-90" /><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="17" color="#ccdcf0ff" weight="NORMAL"><Template>%s . %s . %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Font></Text><Variant mode="AMBIENT" target="alpha" value="110" /></PartText>\n')
-dt = text_img("SAT . 07 . NOV", "segoeuil.ttf", 17, (220, 236, 255), canvas_size=(220, 30)).rotate(90, expand=True); L = canvas(); L.alpha_composite(dt, (388 - 0, 225 - dt.height // 2 + 0)); f_.export("Date (sideways, written on glass)", L)
+f_.xml('    <PartText x="264" y="213" width="220" height="30" pivotX="0.5" pivotY="0.5"><Transform target="angle" value="-90" /><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="17" color="#ccdcf0ff" weight="NORMAL"><Template>%s . %s . %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /><Parameter expression="[MONTH_S]" /></Template></Font></Text><Variant mode="AMBIENT" target="alpha" value="110" /></PartText>\n')
+dt = text_img("SAT . 07 . NOV", "segoeuil.ttf", 17, (220, 236, 255), canvas_size=(220, 30)).rotate(90, expand=True); L = canvas(); L.alpha_composite(dt, (359, 228 - dt.height // 2)); f_.export("Date (sideways, written on glass)", L)
 # steps = a row of 10 rain drops that fill up
 def drop(filled):
     k = 4; im = Image.new("RGBA", (24 * k, 30 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); pts = [(12 * k, 2 * k), (21 * k, 17 * k), (12 * k, 28 * k), (3 * k, 17 * k)]
@@ -77,9 +77,9 @@ def drop(filled):
     return glow(im.resize((24, 30), Image.LANCZOS), 1.5) if filled else im.resize((24, 30), Image.LANCZOS)
 f_.save("dr0", drop(False)); f_.save("dr1", drop(True)); G = L2 = canvas()
 for i in range(10):
-    x = 108 + i * 26; y = 384; f_.img("dr0", x, y, 24, 30); f_.img("dr1", x, y, 24, 30, alpha=0, tr=[("alpha", f"([STEP_COUNT] >= max(1,[STEP_GOAL])*{i + .5}/10) ? 255 : 0")])
-    G.alpha_composite(drop(i < 6), (x, y))
+    x = 125 + i * 20; y = 342; f_.img("dr0", x, y, 20, 25); f_.img("dr1", x, y, 20, 25, alpha=0, tr=[("alpha", f"([STEP_COUNT] >= max(1,[STEP_GOAL])*{i + .5}/10) ? 255 : 0")])
+    G.alpha_composite(drop(i < 6).resize((20, 25), Image.LANCZOS), (x, y))
 f_.export("Steps gauge (10 drops, 6 filled)", G)
-f_.text(150, 354, 150, 24, "%s steps  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 13, "#ffbcd6f2")
+f_.text(125, 373, 200, 20, "%s steps  %s%%", ["[STEP_COUNT]", "[BATTERY_PERCENT]"], 13, "#ffbcd6f2")
 prev = bg.copy(); [prev.alpha_composite(l) for l in (st, fr[12], tl, L, G)]
 print(f_.finish(prev))
