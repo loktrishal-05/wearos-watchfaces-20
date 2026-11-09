@@ -1,0 +1,8 @@
+*.keystore
+*.jks
+*.hdr
+*.zip
+node_modules/
+__pycache__/
+build/
+work13/
