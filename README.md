@@ -6,7 +6,7 @@
 
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### [>> Live demo: see every design and TEST THE TOUCH in your browser <<](https://loktrishal-05.github.io/wearos-watchfaces-20/)
+### [Live demo: explore every design and test touch](https://loktrishal-05.github.io/wearos-watchfaces-20/)
 ### [Play Pixel Quest in the browser](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest)
 
 <img src="docs/gifs/A01_MeFilter.gif" width="190"> <img src="docs/gifs/R10_ThunderSky.gif" width="190"> <img src="docs/gifs/R12_KoiPond.gif" width="190"> <img src="docs/gifs/A03_PixelQuest.gif" width="190">
@@ -16,26 +16,44 @@
 ---
 
 ## Contents
+
 1. [What this is](#what-this-is)
-2. [Gallery](#gallery)
-3. [Every design explained](#every-design-explained)
-4. [How the faces are designed and built](#how-the-faces-are-designed-and-built)
-5. [Test the touch features](#test-the-touch-features)
-6. [Design files (Figma and Adobe)](#design-files-figma-and-adobe)
-7. [Build from source](#build-from-source)
-8. [Repository layout](#repository-layout)
+2. [Features](#features)
+3. [Quick start](#quick-start)
+4. [Gallery](#gallery)
+5. [Every design explained](#every-design-explained)
+6. [How the faces are designed and built](#how-the-faces-are-designed-and-built)
+7. [Test the touch features](#test-the-touch-features)
+8. [Design files (Figma and Adobe)](#design-files-figma-and-adobe)
 9. [Hosting](#hosting)
-10. [Known limits](#known-limits)
-11. [Credits, licences and AI disclosure](#credits-licences-and-ai-disclosure)
+10. [Build from source](#build-from-source)
+11. [Project structure](#project-structure)
+12. [Documentation](#documentation)
+13. [Known limits](#known-limits)
+14. [License](#license)
+15. [AI disclosure](#ai-disclosure)
 
 ## What this is
-Twenty watch faces for round Wear OS watches (450 x 450), each with its **own way of showing time, date and health info** - not one layout with different wallpapers. Highlights:
+Twenty watch faces for round Wear OS watches (450 x 450), each with its **own way of showing time, date and health info** - not one layout with different wallpapers.
+
+## Features
 
 - **Real 3D and real photography** - a glossy 3D avatar rendered with three.js, a live-lightning storm over a real panorama, a misty monsoon forest, a manta ray in deep water.
 - **Touch** - 18 of 20 faces react to touch (R01 and R10 have none by design): reactions, speed lines, a kitten, a shattering galaxy, ripples.
 - **A real game** - tap the PLAY button on *Pixel Quest* and it opens a standalone Android game (jump, double jump, coins, hearts, levels).
 - **Living animation** - koi that swim laps with body waves, rain, mist, fireflies, aurora, a moving synthwave grid.
 - **Design hand-off** - every face is exported as layered **SVG for Figma** and **PSD for Photoshop**, placed in a watch mockup (10 + 10).
+
+## Quick start
+
+```bash
+python -m http.server -d docs 8000
+adb install -r dist/apks/R12_KoiPond.apk
+adb install -r dist/apks/PixelQuest_Game.apk
+```
+
+Open http://localhost:8000/ for the demo. Select the installed face in the watch face picker.
+Install both Pixel Quest APKs to use the face's PLAY button. See [build instructions](documentation/BUILD.md) to regenerate artifacts.
 
 ## Gallery
 <table>
@@ -65,7 +83,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A real PBR 3D character (free Mixamo 'Michelle' glTF) is lit with image-based light plus key / rim / fill lights and rendered frame by frame in headless Chrome with three.js. The rig bones drive the wave, sway and cheer poses. A neon bokeh backdrop, white sticker outline, glass 'Hi!' bubble and 3D hearts are added in Python. 48 idle frames + 3 x 12 reaction frames become a looping animation and a tap sequence in the Watch Face Format XML.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A01_MeFilter.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/A01_MeFilter.apk)
 
 </td></tr></table>
 
@@ -85,7 +103,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Everything is drawn by code: a gradient sky, a sun with slits that slide down each frame, two wire-frame mountain ranges and a perspective grid whose lines advance in a 16-frame loop. The numerals are rendered with a vertical chrome gradient and glow, then selected live by alpha expressions on the real time.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A02_SynthwaveDrive.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/A02_SynthwaveDrive.apk)
 
 </td></tr></table>
 
@@ -105,7 +123,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Face: pixel art drawn with code and a hand-made 3x5 bitmap font. Game: a standalone Android app written in plain Java/Canvas (no Gradle, no libraries) by Codex, built with aapt2, d8 and apksigner, and verified on the emulator. A browser port is playable on this site.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/A03_PixelQuest.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/A03_PixelQuest.apk)
 
 </td></tr></table>
 
@@ -125,7 +143,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The background is an AI-made rainy-window photo (kept at the owner's request). 34 refractive drops are computed in code: each drop shows an upside-down magnified crop of the scene with highlight and shadow rim. Three drops slide down in a 24-frame loop leaving a clear trail.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R01_RainWindow.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R01_RainWindow.apk)
 
 </td></tr></table>
 
@@ -145,7 +163,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A CC0 360-degree panorama (Poly Haven 'misty_pines') is projected through a virtual camera that drifts slowly (18 frames). Rain (two depth layers) and tileable FFT-noise mist drift on top. The brass arc, studs, sun, moon and glass digits are shaded in Python with a small normal-map lighting model.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R02_MonsoonHills.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R02_MonsoonHills.apk)
 
 </td></tr></table>
 
@@ -165,7 +183,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Rooftop silhouettes, a glowing lamp and moon are painted in code; snow falls in two parallax loops. The word clock is built from sprites; expressions pick the phrase (round(minute/5)) and switch to the next hour word after 32 minutes.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R03_SnowfallNight.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R03_SnowfallNight.apk)
 
 </td></tr></table>
 
@@ -185,7 +203,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The frost is drawn by a recursive branching (dendrite) algorithm growing inward from the rim over a blue gradient. Numerals are drawn in a serif font; the hands rotate with native angle expressions.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R04_FrostedPane.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R04_FrostedPane.apk)
 
 </td></tr></table>
 
@@ -205,7 +223,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A real photo (giant manta ray, Wikimedia Commons CC BY-SA) is extended to a square with blurred water and a darkening reef, then a slow floating camera (24 frames) and subtle marine snow are added. The UI was deliberately reduced to a clean time and date after feedback.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R05_DeepBlue.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R05_DeepBlue.apk)
 
 </td></tr></table>
 
@@ -225,7 +243,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The nebula is fractal noise coloured purple/blue/pink; stars twinkle in a looping animation. Hour and minute stars are placed by sin/cos expressions of the live time.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R06_Cosmos.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R06_Cosmos.apk)
 
 </td></tr></table>
 
@@ -245,7 +263,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Forest silhouettes and fire glow are painted in code; embers rise in a loop. Each digit is a grid of ember dots, and a few dots per digit flicker with sin(time) alpha expressions.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R07_EmberNight.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R07_EmberNight.apk)
 
 </td></tr></table>
 
@@ -265,7 +283,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Tree silhouettes, a big moon and ground mist are drawn by code; fireflies drift and blink in a loop. The 8 moon phases are pre-rendered and picked by the battery expression.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R08_Fireflies.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R08_Fireflies.apk)
 
 </td></tr></table>
 
@@ -285,7 +303,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Mountain silhouettes, stars and animated aurora curtains are generated by code; the numerals are cut from a gradient. (An experimental ray-cast 3D version was tried and rejected - this is the earlier look, restored.)
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R09_AuroraPeak.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R09_AuroraPeak.apk)
 
 </td></tr></table>
 
@@ -305,7 +323,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** A CC0 panorama (Poly Haven 'red_hill_cloudy') is graded into a dark storm with drifting procedural clouds and two rain layers. Eight lightning bolts are generated by midpoint displacement with branching forks. Each bolt is a frame sequence with a different prime period, so strikes come at irregular times: four quick flicker pulses plus a sky glow. (Sub-second timing cannot come from expressions, which refresh about once a second, so strikes are frame loops.) Hands are shaded with a bevel/normal-map lighting model.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R10_ThunderSky.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R10_ThunderSky.apk)
 
 </td></tr></table>
 
@@ -325,7 +343,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Sunset gradient, sun disc and animated wave bands with sun sparkle are drawn in code. The stamp edge is a procedurally serrated polygon.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R11_GoldenShore.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R11_GoldenShore.apk)
 
 </td></tr></table>
 
@@ -345,7 +363,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Each koi is a top-view body drawn with a travelling sine wave (12 body poses), shaded with a distance-field bevel, with veined translucent fins and a soft water shadow. A 240-frame, 24-second loop moves both fish on meandering orbits (radius wobble, speed changes) with the heading following the path tangent.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/R12_KoiPond.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/R12_KoiPond.apk)
 
 </td></tr></table>
 
@@ -365,7 +383,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Glowing waves are pre-rendered with additive gradients and looped; the smoke burst is a tap-triggered frame sequence.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N01_AuroraSmoke.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/N01_AuroraSmoke.apk)
 
 </td></tr></table>
 
@@ -385,7 +403,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The kitten and the room are drawn by code in a toon style; reactions are tap-triggered sequences.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N02_Mochi.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/N02_Mochi.apk)
 
 </td></tr></table>
 
@@ -405,7 +423,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Neon rings are native arcs driven by steps and battery; the equaliser is a looped animation; the greeting is chosen by the hour expression.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N03_NovaHUD.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/N03_NovaHUD.apk)
 
 </td></tr></table>
 
@@ -425,7 +443,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** Planet sprites rotate on orbit rings with angle expressions of the real time; the burst is a tap sequence.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N04_Orbit.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/N04_Orbit.apk)
 
 </td></tr></table>
 
@@ -445,7 +463,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 **How it was designed:** The owner's galaxy image is split into depth layers with code; a shatter clip (40 frames) and a warp-flight clip (44 frames) play on touch; dust layers orbit and a gyro element gives parallax.
 
-[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; APK: `13_FINAL_20_FACES/APKs/N06_GalaxyWarp.apk`
+[Try it in the live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [Download APK](dist/apks/N06_GalaxyWarp.apk)
 
 </td></tr></table>
 
@@ -464,7 +482,7 @@ flowchart LR
   E --> I[Live demo site]
 ```
 
-**1. Draw.** Every sprite is generated by code (`09_WearOS_Watchface/src14/kit.py` is the shared toolkit: gradients, noise, glow, digit sets, arcs). Where realism matters, real CC0 / public-domain photos are used: equirectangular panoramas are projected through a virtual camera (`src15/photo3d.py`), tone-mapped (ACES) and graded. UI elements (glass digits, brass arcs, steel hands, 3D hearts) are *lit* with a small normal-map model: a bevelled height field from a distance transform, Blinn-Phong highlights and a fake environment reflection (`photo3d.shade3d`).
+**1. Draw.** Every sprite is generated by code (`src/faces/kit.py` is the shared toolkit: gradients, noise, glow, digit sets, arcs). Where realism matters, real CC0 / public-domain photos are used: equirectangular panoramas are projected through a virtual camera (`src/realistic/photo3d.py`), tone-mapped (ACES) and graded. UI elements (glass digits, brass arcs, steel hands, 3D hearts) are *lit* with a small normal-map model: a bevelled height field from a distance transform, Blinn-Phong highlights and a fake environment reflection (`photo3d.shade3d`).
 
 **2. Make it live.** The Watch Face Format has no scripting; everything dynamic is an *expression*. Digits are 10-sprite sets whose alpha is `([HOUR_0_23] == d) ? 255 : 0`; hands rotate with `angle` expressions; gauges are native arcs or `scaleX` of `[BATTERY_PERCENT]/100`; word clocks pick sprites with `round([MINUTE]/5)`; sun and moon ride an arc with `([HOUR_0_23]*60+[MINUTE])`. Animation that must look smooth is a **frame sequence** (`PartAnimatedImage`), because expressions refresh only about once per second on the emulator.
 
@@ -474,9 +492,9 @@ flowchart LR
 
 **5. Realistic scenes (3D).** *Me-Filter* renders a glTF character offline in headless Chrome (three.js, IBL lighting, bone poses); *Thunder Sky* generates branching lightning with midpoint displacement; *Koi Pond* pre-renders 12 body-wave poses and flies them along meandering orbits (240 frames).
 
-**6. Hand-off.** `src15/make_package.py` exports each face's layers to layered SVG (Figma) and PSD (Photoshop) and composes them into a procedurally drawn watch mockup.
+**6. Hand-off.** `src/realistic/make_package.py` exports each face's layers to layered SVG (Figma) and PSD (Photoshop) and composes them into a procedurally drawn watch mockup.
 
-**Tools.** Claude (design + code) and Codex (OpenAI) wrote the code; Codex wrote the Pixel Quest app, the base of Thunder Sky and the browser port of the game. Logged in `06_Compliance_Records/AI_Use_Log.md`.
+**Tools.** Claude (design + code) and Codex (OpenAI) wrote the code; Codex wrote the Pixel Quest app, the base of Thunder Sky and the browser port of the game. Logged in `documentation/AI_USE_LOG.md`.
 
 ## Test the touch features
 **A. In the browser (nothing to install):** open the [live demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) (or run `python -m http.server -d docs 8000` locally), pick a design, click the watch screen. You see the real recorded reaction for that touch (faces with several reactions cycle through them). Arrow keys switch designs. The [Pixel Quest page](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) is playable - mouse, touch or Space.
@@ -484,8 +502,8 @@ flowchart LR
 **B. On a Wear OS emulator or your own watch:**
 ```bash
 # emulator: Android Studio > Device Manager > Wear OS (API 34+) round device
-adb install -r 13_FINAL_20_FACES/APKs/R12_KoiPond.apk
-adb install -r 13_FINAL_20_FACES/APKs/PixelQuest_Game.apk         # needed for A03's PLAY button
+adb install -r dist/apks/R12_KoiPond.apk
+adb install -r dist/apks/PixelQuest_Game.apk         # needed for A03's PLAY button
 adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --es watchFaceId com.nightglass.r12v2   # emulator only
 # real watch: enable Developer options > Wireless debugging, then
 adb connect <ip>:<port>      # then adb install as above, and long-press the current face to pick the new one
@@ -495,12 +513,12 @@ Face ids are `com.nightglass.<aNN|rNN>v2` (e.g. `a01v2`, `r10v2`); the N-series 
 **C. What to try:** A01 tap 3 times (3 reactions) - A02 tap (turbo) - A03 tap the world (LEVEL UP) and the green button (game) - N06 tap (shatter + warp) and tilt the watch - N02 tap the kitten - R10 just wait ~10 s for lightning.
 
 ## Design files (Figma and Adobe)
-`14_SEND_READY/` holds two sets:
+`design-handoff/` holds two sets:
 
 | Set | Faces | Files per face |
 |---|---|---|
-| `FIGMA_10` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg` (layered, drag into Figma), `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG, live video; plus `ALL_10_BOARD.svg` |
-| `ADOBE_10` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd` (1200 x 1200, layers: background, strap, screen, design layers, case, glass), mockup PNG, flat PNG, live video |
+| `figma` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg` (layered, drag into Figma), `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG, live video; plus `ALL_10_BOARD.svg` |
+| `adobe` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd` (1200 x 1200, layers: background, strap, screen, design layers, case, glass), mockup PNG, flat PNG, live video |
 
 Faces N01-N06 draw time/date as live system text, so their PSD has the sprite layers (hidden) plus one visible emulator-capture layer.
 
@@ -508,25 +526,55 @@ Faces N01-N06 draw time/date as live system text, so their PSD has the sprite la
 The demo is the static folder `docs/` served by GitHub Pages (Settings > Pages > Deploy from branch > `main` / `/docs`). No build step; it also works on Netlify / Vercel or locally with `python -m http.server -d docs 8000`. Downloads (APKs, Figma set, Adobe set) are attached to the [latest release](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest).
 
 ## Build from source
-Requirements: Windows or Linux, Python 3.10+ (`numpy pillow opencv-python psd-tools scipy`), Android SDK build-tools 34+, a keystore of your own (the original is not in the repo), Chrome + `pip install playwright` and `npm i three @pixiv/three-vrm` for the 3D avatar.
+
+See [BUILD.md](documentation/BUILD.md) for Python packages, Android SDK/JDK configuration, asset setup and signing.
+
 ```bash
-cd 09_WearOS_Watchface/src14 && python r12_koipond.py        # -> APKs_v2/R12_KoiPond.apk + export14/R12_KoiPond/
-cd ../src15 && python r02_monsoonhills.py                    # photo-based faces need the panoramas listed in assets_web/LICENSES.txt
-cd ../src15 && python make_package.py                        # Figma / Adobe sets with mockups
-cd ../game_a03 && bash build.sh                              # Pixel Quest app
+python src/faces/r12_koipond.py
+bash src/realistic/rebuild_all.sh
+python src/realistic/make_package.py
+bash apps/pixel-quest-android/build.sh
 ```
 
-## Repository layout
+Generated APKs, layers and design packages are written under ignored `build/`.
+
+## Project structure
+
+```text
+docs/                          GitHub Pages root and playable browser game
+documentation/                 Architecture, catalog, build, touch testing, AI log
+  ai-briefs/                   Historical AI prompts
+src/                           Python generation and export tools
+  engine/                      Packaging, shared effects, N-series generators
+  faces/                       Shared kit, R/A-series generators, exporters
+  realistic/                   Photo/3D generators, mockups, package/site builders
+  experiments/                 Rejected and alternative implementations
+apps/                          Standalone applications
+  pixel-quest-android/         Java/Canvas Wear OS game and rule checks
+dist/                          Published artifacts and live contact sheet
+  apks/                        Twenty faces and the Pixel Quest game
+  videos/                      Live emulator recordings
+design-handoff/                Editable designs with watch mockups
+  figma/                       Ten layered SVG designs and overview sheets
+  adobe/                       Ten layered PSD designs and overview sheet
+assets/                        Download instructions and ignored source assets
+tools/                         Repository maintenance and link checks
 ```
-13_FINAL_20_FACES/   APKs (20 faces + game), videos, showcase page, Figma/Adobe exports
-14_SEND_READY/       FIGMA_10 + ADOBE_10 with mockups, overview sheets, how-to notes
-09_WearOS_Watchface/
-  src13/             first-generation faces (N-series) and the packaging code (wfpack.py)
-  src14/             shared kit.py + R/A faces + exporters (psd, svg)
-  src15/             photo/3D toolkit, realistic faces, 3D avatar, mockup + package + site builders
-  game_a03/          Pixel Quest Android source (plain SDK, no Gradle)
-06_Compliance_Records/AI_Use_Log.md
-```
+
+## Documentation
+
+- [Architecture](documentation/ARCHITECTURE.md)
+- [Design catalog](documentation/DESIGN_CATALOG.md)
+- [Build and setup](documentation/BUILD.md)
+- [Touch testing](documentation/TESTING_TOUCH.md)
+- [Verification and local commit import](documentation/VERIFICATION.md)
+- [Distribution notes](documentation/DISTRIBUTION_NOTES.md)
+- [AI use log](documentation/AI_USE_LOG.md)
+- [AI prompt evidence](documentation/ai-briefs/README.md)
+- [Contributing](CONTRIBUTING.md)
+- [Release notes](CHANGELOG.md)
+- [Design handoff](design-handoff/README.md)
+- [Distribution and installation](dist/README.md)
 
 ## Known limits
 - Tested on the **Wear OS emulator only** - not yet on a physical watch (battery use and real-device frame rate are unverified).
@@ -534,10 +582,13 @@ cd ../game_a03 && bash build.sh                              # Pixel Quest app
 - Photo-based faces use CC0 / CC BY-SA photos (credits below); R01 keeps an AI-generated background image.
 - The Figma cloud copy from an earlier session is outdated - use the SVGs in this repo.
 
-## Credits, licences and AI disclosure
-- **Code and layouts:** AI-assisted (Claude, Codex). These are personal designs, **not hand-made contest entries**, and must not be submitted to the Titan Watch Face Design Challenge.
-- **Panoramas:** Poly Haven (CC0): `misty_pines`, `red_hill_cloudy`, `qwantani_night`, `kloofendal_misty_morning`.
-- **Photos:** giant manta ray - Arturo de Frias Marques (CC BY-SA 4.0, Wikimedia Commons); other NOAA reef photos are public domain.
-- **3D avatar:** Mixamo "Michelle" glTF from the three.js examples (MIT-licensed examples; asset terms of Mixamo apply).
-- **Fonts:** system fonts from Windows only for generating the sprites.
-- **Game:** Pixel Quest by Codex; a browser port for this site.
+## License
+
+Original code is licensed under the [MIT License](LICENSE), copyright 2026 loktrishal-05.
+Photos, panoramas, models, fonts and dependencies retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## AI disclosure
+
+Claude and OpenAI Codex assisted with code, layouts, documentation and testing. R01's background is AI-generated; N06 uses the owner's own image.
+These are AI-assisted personal designs and must not be submitted to the Titan Watch Face Design Challenge as hand-made entries.
+The [AI use log](documentation/AI_USE_LOG.md) and [prompt briefs](documentation/ai-briefs/README.md) preserve the development record.

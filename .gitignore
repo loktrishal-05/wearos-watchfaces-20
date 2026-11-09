@@ -1,8 +1,22 @@
+# Signing material and credentials
 *.keystore
 *.jks
-*.hdr
-*.zip
-node_modules/
+.env
+.env.*
+# Generated artifacts and caches
+/build/
 __pycache__/
-build/
-work13/
+*.py[cod]
+node_modules/
+*.idsig
+*.zip
+# Downloaded panoramas, models and private source images
+*.hdr
+*.glb
+*.vrm
+/assets/hdri/
+/assets/glb/
+/assets/vrm/
+/assets/scenes_ai/
+/assets/galaxy.jpg
+/assets/uw_*.jpg

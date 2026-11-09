@@ -1,0 +1,5 @@
+<!doctype html><html><body><script type="importmap">{"imports":{"three":"/src/realistic/vrm_render/node_modules/three/build/three.module.js","three/addons/":"/src/realistic/vrm_render/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const m=new URLSearchParams(location.search).get('m'); new GLTFLoader().load(m,g=>{const o={meshes:[],bones:[]};g.scene.traverse(n=>{if(n.isMesh)o.meshes.push([n.name,n.morphTargetDictionary?Object.keys(n.morphTargetDictionary).length:0]); if(n.isBone)o.bones.push(n.name)}); o.anims=g.animations.map(a=>a.name); const b=new THREE.Box3().setFromObject(g.scene); o.box=[b.min.toArray(),b.max.toArray()]; window.INFO=o; window.DONE=true;},undefined,e=>{window.INFO={err:String(e)};window.DONE=true});
+</script></body></html>

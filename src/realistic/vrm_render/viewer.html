@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<canvas id="c" width="900" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"/src/realistic/vrm_render/node_modules/three/build/three.module.js","three/addons/":"/src/realistic/vrm_render/node_modules/three/examples/jsm/","@pixiv/three-vrm":"/src/realistic/vrm_render/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+const params = new URLSearchParams(location.search); const model = params.get('m');
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false});
+renderer.setClearColor(0x000000, 0); renderer.setSize(900, 900, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 20);
+const key = new THREE.DirectionalLight(0xfff0e0, 2.1); key.position.set(-1.2, 1.6, 2.2); scene.add(key);
+const rim = new THREE.DirectionalLight(0x80e8ff, 1.6); rim.position.set(2.2, 1.2, -1.2); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xff9bd8, .8); fill.position.set(1.5, .2, 1.8); scene.add(fill); scene.add(new THREE.AmbientLight(0xffffff, .9));
+const loader = new GLTFLoader(); loader.register(p => new VRMLoaderPlugin(p));
+let vrm = null; const bones = {};
+loader.load(model, g => { vrm = g.userData.vrm; VRMUtils.rotateVRM0(vrm); scene.add(vrm.scene); const H = vrm.humanoid;
+  for (const n of ['head','neck','chest','spine','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand','leftEye','rightEye','leftShoulder','rightShoulder','hips']) bones[n] = H.getNormalizedBoneNode(n);
+  // relaxed A-pose: arms down
+  bones.leftUpperArm.rotation.z = 1.2; bones.rightUpperArm.rotation.z = -1.2; vrm.update(0);
+  const head = new THREE.Vector3(); bones.head.getWorldPosition(head); window.HEAD = head.toArray(); window.READY = true; }, undefined, e => { window.ERR = String(e); });
+window.pose = (p) => {   // p: {yaw,pitch,roll, expr:{name:v}, wave, cam:{dist,y,x}, lookx}
+  const e = p.expr || {}; const em = vrm.expressionManager; em.resetValues && em.resetValues(); for (const k in e) em.setValue(k, e[k]);
+  bones.head.rotation.set(p.pitch || 0, p.yaw || 0, p.roll || 0); bones.neck.rotation.set((p.pitch || 0) * .4, (p.yaw || 0) * .4, (p.roll || 0) * .4);
+  bones.chest.rotation.set(0, (p.yaw || 0) * .25, (p.roll || 0) * .2);
+  const w = p.wave || 0;   // right arm waves: raise upper arm, swing forearm
+  bones.rightUpperArm.rotation.set(0, 0, -1.2 + w * (-1.55)); bones.rightUpperArm.rotation.x = -w * .25;
+  bones.rightLowerArm.rotation.set(0, -w * 0.15, -w * (1.45 + .30 * Math.sin((p.wt || 0) * 2 * Math.PI * 2))); bones.rightHand.rotation.z = -w * .25 * Math.sin((p.wt || 0) * 4 * Math.PI + 1);
+  bones.leftUpperArm.rotation.set(p.larmx || 0, 0, p.larmz !== undefined ? p.larmz : 1.2);
+  const hp = new THREE.Vector3(window.HEAD[0], window.HEAD[1], window.HEAD[2]); const c = p.cam || {};
+  camera.position.set(hp.x + (c.x || 0), hp.y + .10 + (c.y || 0), hp.z + (c.dist || 1.2)); camera.lookAt(hp.x + (c.x || 0) * .5, hp.y + .06 + (c.ly || 0), hp.z);
+  for (let i = 0; i < 3; i++) vrm.update(1 / 60); renderer.render(scene, camera); const pr = n => { const v = new THREE.Vector3(); bones[n].getWorldPosition(v); v.project(camera); return [(v.x * .5 + .5) * 900, (-v.y * .5 + .5) * 900]; }; window.EYES = [pr('leftEye'), pr('rightEye')]; return renderer.domElement.toDataURL('image/png'); };
+</script></body></html>
