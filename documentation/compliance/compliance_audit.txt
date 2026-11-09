@@ -1,0 +1,26 @@
+Visible-content audit: centre (225,225), limit 185 px; all alpha > 0; pixel corners.
+Native text: emulator Roboto, English dates, 0..999999 daily steps, 0..100 battery; vertical alignment envelope.
+Rotating data: full analytic envelope; progress gauges: full state. Explicit scene-art allowlist in tools_audit.py.
+
+A01_MeFilter            PASS  229.38 ->  181.91 px; 45 data parts; worst: ic_msg
+A02_SynthwaveDrive      PASS  229.07 ->  184.29 px; 49 data parts; worst: t7
+A03_PixelQuest          PASS  227.53 ->  182.46 px; 145 data parts; worst: ic_msg
+N01_AuroraSmoke         PASS  226.02 ->  179.63 px; 47 data parts; worst: ic_msg
+N02_Mochi               PASS  197.27 ->  182.73 px; 41 data parts; worst: t7
+N03_NovaHUD             PASS  225.86 ->  180.50 px; 51 data parts; worst: ic_msg
+N04_Orbit               PASS  226.07 ->  181.18 px; 47 data parts; worst: pSec
+N06_GalaxyWarp          PASS  229.65 ->  181.07 px; 47 data parts; worst: pl_m
+R01_RainWindow          PASS  233.43 ->  183.10 px; 62 data parts; worst: t3
+R02_MonsoonHills        PASS  204.02 ->  178.03 px; 63 data parts; worst: sun
+R03_SnowfallNight       PASS  207.96 ->  177.41 px; 79 data parts; worst: text %s steps · %s%%
+R04_FrostedPane         PASS  184.18 ->  184.18 px; 11 data parts; worst: r04_roman_dial
+R05_DeepBlue            PASS  201.06 ->  183.07 px; 43 data parts; worst: ic_b
+R06_Cosmos              PASS  199.39 ->  182.36 px; 70 data parts; worst: co_comet
+R07_EmberNight          PASS  178.52 ->  178.52 px; 72 data parts; worst: em_digit7
+R08_Fireflies           PASS  190.92 ->  181.75 px; 53 data parts; worst: text %s%%
+R09_AuroraPeak          PASS  196.70 ->  172.17 px; 45 data parts; worst: text %s steps  ·  %s%%
+R10_ThunderSky          PASS  196.98 ->  182.53 px; 29 data parts; worst: storm_gauge
+R11_GoldenShore         PASS  191.37 ->  179.72 px; 53 data parts; worst: text BATTERY  %s%%
+R12_KoiPond             PASS  201.25 ->  179.52 px; 53 data parts; worst: text %s%% battery
+
+20/20 PASS

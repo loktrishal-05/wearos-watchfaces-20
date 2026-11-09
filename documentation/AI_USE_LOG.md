@@ -53,3 +53,15 @@ Keep this honest and complete. Add a row every time any AI tool touches anything
 ## 9 Nov 2026 - Repository maintenance
 
 OpenAI Codex reorganized source and published artifacts, updated paths and wrote documentation and offline validation tools. No design visuals or GitHub Pages files were changed. External downloads, Android builds and physical-watch verification were not performed.
+
+## 9 Nov 2026 - Contest-rule compliance pass: fonts replaced by OFL fonts, inner-circle audit
+
+- Codex updated generator layouts for the bundled SIL OFL 1.1 fonts and moved or shrank live time/data/icons/gauges into the 185 px inner circle. Native WFF device font families were retained.
+- All 20 faces were rebuilt, signed, passed the visible-content radius audit and launched/recorded on the Wear OS emulator; measurements, emulator captures and verification results are retained in `documentation/compliance/compliance_audit.txt` and source-workspace `emulator_checks/` (not included here).
+- No image generation was used; existing backgrounds, model and code-drawn art were retained. Font sources and full OFL notices are documented in `assets/fonts/FONTS_LICENSES.md`.
+
+These checks do not change the earlier disclosure that AI-assisted layouts/typography are not eligible as hand-made contest entries.
+
+## 9 Nov 2026 - Offline compliance sync into the restructured repository
+
+OpenAI Codex ported the supplied font/layout fixes, audit and recording tools while preserving the current path handling; synced rebuilt artifacts and Pages media; and updated credits, build notes and compliance evidence. The ported audit reproduced all 20 supplied after measurements from read-only source resources. Offline link, syntax, helper/font, artifact-hash and repository checks passed. No network, fresh rendering/build/signing, emulator recording or physical-watch tests were performed during this sync.

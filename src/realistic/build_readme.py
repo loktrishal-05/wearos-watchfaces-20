@@ -194,8 +194,9 @@ tools/                         Repository maintenance and link checks
 - [Architecture](documentation/ARCHITECTURE.md)
 - [Design catalog](documentation/DESIGN_CATALOG.md)
 - [Build and setup](documentation/BUILD.md)
+- [Compliance audit](documentation/COMPLIANCE_AUDIT.md)
 - [Touch testing](documentation/TESTING_TOUCH.md)
-- [Verification and local commit import](documentation/VERIFICATION.md)
+- [Verification](documentation/VERIFICATION.md)
 - [Distribution notes](documentation/DISTRIBUTION_NOTES.md)
 - [AI use log](documentation/AI_USE_LOG.md)
 - [AI prompt evidence](documentation/ai-briefs/README.md)
@@ -214,6 +215,8 @@ tools/                         Repository maintenance and link checks
 
 Original code is licensed under the [MIT License](LICENSE), copyright 2026 loktrishal-05.
 Photos, panoramas, models, fonts and dependencies retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+**Font credits:** Barlow, Barlow Condensed, Lato, Libre Baskerville, Share Tech Mono, Kalam and Varela Round, from Google Fonts. All sprite fonts are SIL OFL 1.1; [bundled font licenses and compatibility mapping](assets/fonts/FONTS_LICENSES.md). Native WFF text uses device fonts.
 
 ## AI disclosure
 

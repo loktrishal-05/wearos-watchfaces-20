@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.1 — 2026-11-09
+
+- Replaced Windows sprite/handoff fonts with seven bundled SIL OFL 1.1 families and retained license texts plus legacy filename mappings.
+- Merged font-aware sizes and inner-circle layout fixes into the restructured generators; all 20 supplied measurements pass the 185 px limit.
+- Added the visible-content audit tool, before/after evidence and emulator verification/recording helper with outputs under ignored `build/`.
+- Synced rebuilt signed face APKs, clean re-recorded videos, Figma/Adobe packages and Pages media; kept the Pixel Quest game, Pages game and `.nojekyll` intact.
+- Retained the handoff README and removed duplicate plain-text opening guides. Updated font credits, build/architecture documentation and the AI use log.
+
 ## v1.0.0 — 2026-11-09
 
 - Organized 20 Wear OS watch faces, the Pixel Quest Android game, published APKs/recordings and editable SVG/PSD mockups into the documented release layout.

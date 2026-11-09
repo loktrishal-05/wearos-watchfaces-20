@@ -57,7 +57,7 @@ Install both Pixel Quest APKs to use the face's PLAY button. See [build instruct
 
 ## Gallery
 <table>
-<tr><td align='center'><img src='docs/gifs/A01_MeFilter.gif' width='170'><br><b>A01 - Me-Filter</b><br><sub>A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.</sub></td><td align='center'><img src='docs/gifs/A02_SynthwaveDrive.gif' width='170'><br><b>A02 - Synthwave Drive</b><br><sub>80s neon sunset with a road grid that keeps moving toward the horizon.</sub></td><td align='center'><img src='docs/gifs/A03_PixelQuest.gif' width='170'><br><b>A03 - Pixel Quest</b><br><sub>An 8-bit world where the time is your score - with a real game one tap away.</sub></td><td align='center'><img src='docs/gifs/R01_RainWindow.gif' width='170'><br><b>R01 - Rain Window</b><br><sub>A rainy night street seen through a wet window.</sub></td></tr>
+<tr><td align='center'><img src='docs/gifs/A01_MeFilter.gif' width='170'><br><b>A01 - Me-Filter</b><br><sub>A glossy 3D avatar that waves hello - like a 3D sticker on your wrist.</sub></td><td align='center'><img src='docs/gifs/A02_SynthwaveDrive.gif' width='170'><br><b>A02 - Synthwave Drive</b><br><sub>80s neon sunset with a road grid that keeps moving toward the horizon.</sub></td><td align='center'><img src='docs/gifs/A03_PixelQuest.gif' width='170'><br><b>A03 - Pixel Quest</b><br><sub>An 8-bit world where the time is your score - with a real game one tap away.</sub></td><td align='center'><img src='docs/gifs/R01_RainWindow.gif' width='170'><br><b>R01 - Rain Window</b><br><sub>A rainy night street seen through a wet window.</sub></td></tr>
 <tr><td align='center'><img src='docs/gifs/R02_MonsoonHills.gif' width='170'><br><b>R02 - Monsoon Hills</b><br><sub>A real misty monsoon forest with a brass sun-dial that follows the sky.</sub></td><td align='center'><img src='docs/gifs/R03_SnowfallNight.gif' width='170'><br><b>R03 - Snowfall Night</b><br><sub>A snowy village at night that tells time in words.</sub></td><td align='center'><img src='docs/gifs/R04_FrostedPane.gif' width='170'><br><b>R04 - Frosted Pane</b><br><sub>Ice crystals growing on a twilight window around a Roman dial.</sub></td><td align='center'><img src='docs/gifs/R05_DeepBlue.gif' width='170'><br><b>R05 - Deep Blue</b><br><sub>A giant manta ray gliding through deep blue water - just the time on top.</sub></td></tr>
 <tr><td align='center'><img src='docs/gifs/R06_Cosmos.gif' width='170'><br><b>R06 - Cosmos</b><br><sub>Time as a constellation in a purple nebula.</sub></td><td align='center'><img src='docs/gifs/R07_EmberNight.gif' width='170'><br><b>R07 - Ember Night</b><br><sub>A campfire in a pine forest with glowing dot-matrix numerals.</sub></td><td align='center'><img src='docs/gifs/R08_Fireflies.gif' width='170'><br><b>R08 - Fireflies</b><br><sub>Handwritten glowing digits floating over a dark meadow.</sub></td><td align='center'><img src='docs/gifs/R09_AuroraPeak.gif' width='170'><br><b>R09 - Aurora Peak</b><br><sub>Aurora curtains over snowy peaks with huge gradient numerals.</sub></td></tr>
 <tr><td align='center'><img src='docs/gifs/R10_ThunderSky.gif' width='170'><br><b>R10 - Thunder Sky</b><br><sub>A real coastal storm with lightning that strikes live.</sub></td><td align='center'><img src='docs/gifs/R11_GoldenShore.gif' width='170'><br><b>R11 - Golden Shore</b><br><sub>A golden sunset over the sea with a split serif clock.</sub></td><td align='center'><img src='docs/gifs/R12_KoiPond.gif' width='170'><br><b>R12 - Koi Pond</b><br><sub>Two koi really swim laps around a lily pond.</sub></td><td align='center'><img src='docs/gifs/N01_AuroraSmoke.gif' width='170'><br><b>N01 - Aurora Smoke</b><br><sub>Flowing multicolour light waves with smoke where you touch.</sub></td></tr>
@@ -70,7 +70,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 ### A01 - Me-Filter
 <table><tr><td width="330"><img src="docs/images/A01_MeFilter.jpg" width="320"><br><img src="docs/gifs/A01_MeFilter.gif" width="150"></td><td valign="top">
 
-*A glossy 3D avatar that waves hello - like a Snapchat 3D sticker on your wrist.*
+*A glossy 3D avatar that waves hello - like a 3D sticker on your wrist.*
 
 | | |
 |---|---|
@@ -94,7 +94,7 @@ Each entry: what the face shows, how touch behaves, and how it was made.
 
 | | |
 |---|---|
-| **Time** | Chrome italic numerals (Arial Black, skewed) with a white-to-cyan-to-pink gradient and neon edge. |
+| **Time** | Chrome italic numerals (Lato Black, skewed) with a white-to-cyan-to-pink gradient and neon edge. |
 | **Date** | Flickering neon tube sign (alpha flicker driven by time expressions). |
 | **Info** | Steps = a native progress ring around the sun; battery = a pink fuel gauge; steps/fuel text. |
 | **Touch** | Tap = TURBO: 14 frames of speed lines radiating from the horizon plus a pink flash. |
@@ -566,8 +566,9 @@ tools/                         Repository maintenance and link checks
 - [Architecture](documentation/ARCHITECTURE.md)
 - [Design catalog](documentation/DESIGN_CATALOG.md)
 - [Build and setup](documentation/BUILD.md)
+- [Compliance audit](documentation/COMPLIANCE_AUDIT.md)
 - [Touch testing](documentation/TESTING_TOUCH.md)
-- [Verification and local commit import](documentation/VERIFICATION.md)
+- [Verification](documentation/VERIFICATION.md)
 - [Distribution notes](documentation/DISTRIBUTION_NOTES.md)
 - [AI use log](documentation/AI_USE_LOG.md)
 - [AI prompt evidence](documentation/ai-briefs/README.md)
@@ -586,6 +587,8 @@ tools/                         Repository maintenance and link checks
 
 Original code is licensed under the [MIT License](LICENSE), copyright 2026 loktrishal-05.
 Photos, panoramas, models, fonts and dependencies retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+**Font credits:** Barlow, Barlow Condensed, Lato, Libre Baskerville, Share Tech Mono, Kalam and Varela Round, from Google Fonts. All sprite fonts are SIL OFL 1.1; [bundled font licenses and compatibility mapping](assets/fonts/FONTS_LICENSES.md). Native WFF text uses device fonts.
 
 ## AI disclosure
 

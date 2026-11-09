@@ -31,6 +31,7 @@ flowchart LR
 | `src/realistic/mockup.py`, `make_package.py` | Watch mockups and Figma/Adobe packages |
 | `src/realistic/faces_data.py` | Shared design descriptions for README, catalog and demo |
 | `src/realistic/build_readme.py`, `build_site.py`, `build_site_assets.py` | Documentation and static demo generation |
+| `tools/audit_inner_circle.py`, `emulator_record.py` | Visible-data radius audit and emulator install/launch/record verification |
 | `src/experiments/` | Retained rejected variants and historical drivers |
 | `apps/pixel-quest-android/` | Java/Canvas game, SDK build and rule/emulator checks |
 
@@ -43,6 +44,14 @@ Generators resolve the repository from their script location. Shared build outpu
 The release builder chooses approved variants explicitly; it does not run every file. The current glTF avatar reads helper definitions from the retained experimental photo renderer. Do not delete that dependency without replacing its helper functions. Several historical scripts execute generation at import time: syntax checks are safe, but indiscriminate import checks are not.
 
 Verification includes compilation, helper imports, generated-image review, emulator installation and real touch recording. Published snapshots in `dist/` and `design-handoff/` are updated deliberately after review. `docs/` is the GitHub Pages root. The site builders are explicit publishing tools: they overwrite it when deliberately run. They were not run during this restructure.
+
+## Fonts and inner-circle layout
+
+`assets/fonts/` contains Barlow, Barlow Condensed, Lato, Libre Baskerville, Share Tech Mono, Kalam and Varela Round with full SIL OFL 1.1 notices. [Font mapping and sources](../assets/fonts/FONTS_LICENSES.md) identify the actual families behind `assets/fonts_compat/` legacy filenames. Shared `fx.FONTS`, `kit.font`, `toon.font` and the handoff label renderer resolve this bundled directory relative to the checkout. The legacy R05 generator also copies its embedded mono font from it. Windows fonts are no longer used; native WFF text remains device-rendered.
+
+Time, date, health data, progress gauges and shortcut icons fit within radius 185 px of (225, 225) on the 450 px canvas. `tools/audit_inner_circle.py` reads generated resources from `build/work/`, checks live time and every classified data sprite/state, and measures nonzero alpha pixels including glows and pixel corners. It includes rotation/progress envelopes and native-text bounds. Only explicit per-face scene-art/effect allowlists are exempt; unknown resources fail. Device-font audit inputs, caches and new reports live under ignored `build/compliance/`. Supplied before/after evidence is retained in `documentation/compliance/`; see [audit results and limits](COMPLIANCE_AUDIT.md).
+
+The recording wrapper delegates to `tools/emulator_record.py`. It installs generated face APKs from `build/apks/`, verifies launch and runtime logs, and writes only ignored `build/emulator-checks/` and `build/recordings/` outputs before reviewed release copies are made.
 
 ## Layout history
 

@@ -1,4 +1,28 @@
-# Restructure verification
+# Repository verification
+
+## v1.0.1 compliance sync — 2026-11-09
+
+The compliance pass was synced offline into the existing `main` checkout. The historical metadata-copy workaround below describes v1.0.0; it is not needed for this sync. No network operations were used, and the source workspace was not modified.
+
+| Check | Result |
+|---|---|
+| `python tools/check_links.py` | PASS: 231 local/documentation targets, zero broken links |
+| `python -m compileall -q src apps tools` | PASS |
+| `python tools/check_source.py` | PASS: 60 Python files parsed, 24 safe module imports; font copies, font loading, output paths and audit self-checks pass |
+| Active machine paths | PASS: no user-specific paths or Windows-font loading; one explicitly historical removed-dependency note in BUILD |
+| Publishable file size and tracked exclusions | PASS: largest file 15,338,534 bytes; no files over 95 MB, tracked signing keys, HDR/GLB/VRM files or node_modules |
+| README APK inventory and archive integrity | PASS: all 21 listed APKs exist; all ZIP CRC checks pass; Pixel Quest game bytes unchanged |
+| Pages references | PASS: 101 local targets including generated media paths, frame images and the game; GitHub links retain `loktrishal-05/wearos-watchfaces-20` |
+| Source/protected-file hashes | PASS: 300 source hashes unchanged; Pages game, `.nojekyll` and the existing handoff README preserved |
+| Artifact/font mirrors | PASS: matching file sets and SHA-256 hashes, excluding duplicate opening notes/archives and protected README files |
+| Font inclusion | PASS: 42 font/license/mapping files, none ignored; about 10.1 MiB including compatibility copies |
+| Radius audit reproduction | PASS: all 20 supplied after measurements reproduced exactly from existing source resources with the ported tool; maximum 184.288 px |
+
+New measurements used read-only source resources and device-font copies/cache under ignored `build/compliance/`. The supplied reports are retained in [compliance evidence](COMPLIANCE_AUDIT.md). Generators keep the restructured asset paths, environment-based SDK/JDK configuration, signing placeholders and `build/` outputs. Changes are committed locally on `main`; the human handles pushing.
+
+Not rerun during this sync: full generator rendering/Android builds, signing, emulator install/recording, physical-watch tests, visual logo review or live website checks. Supplied rebuilt artifacts and emulator results were used. The font/radius rules do not remove the existing AI-use or asset-license limitations. External links were not fetched. Bash syntax checking remains subject to the sandbox restriction described in the historical record.
+
+## Historical v1.0.0 restructure verification
 
 Starting commit: `6a4ab3222f7296f4ae0933bbcdc91194e6f2ffcf` (main).
 
