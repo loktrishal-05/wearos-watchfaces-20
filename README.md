@@ -15,6 +15,17 @@
 
 ---
 
+## Links
+
+| What | Link |
+|---|---|
+| Repository | https://github.com/loktrishal-05/wearos-watchfaces-20 |
+| Live demo (all designs, touch test) | https://loktrishal-05.github.io/wearos-watchfaces-20/ |
+| Playable game (Pixel Quest) | https://loktrishal-05.github.io/wearos-watchfaces-20/game/ |
+| Download page (APKs, Figma and Adobe zips) | https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest |
+
+---
+
 ## Contents
 
 1. [What this is](#what-this-is)
