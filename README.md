@@ -1,12 +1,12 @@
 <div align="center">
 
-# 20 Wear OS Watch Faces
+# 40 Watch Face Designs
 
 **Designed with code, real photography and 3D lighting - with touch reactions, a playable game, and Figma + Adobe design files.**
 
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### [Live demo: explore every design and test touch](https://loktrishal-05.github.io/wearos-watchfaces-20/)
+### [20 Wear OS faces · touch demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [20 analogue faces · live clocks](https://loktrishal-05.github.io/wearos-watchfaces-20/analog/)
 ### [Play Pixel Quest in the browser](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest)
 
 <img src="docs/gifs/A01_MeFilter.gif" width="190"> <img src="docs/gifs/R10_ThunderSky.gif" width="190"> <img src="docs/gifs/R12_KoiPond.gif" width="190"> <img src="docs/gifs/A03_PixelQuest.gif" width="190">
@@ -20,7 +20,8 @@
 | What | Link |
 |---|---|
 | Repository | https://github.com/loktrishal-05/wearos-watchfaces-20 |
-| Live demo (all designs, touch test) | https://loktrishal-05.github.io/wearos-watchfaces-20/ |
+| Wear OS demo (20 faces, touch test) | https://loktrishal-05.github.io/wearos-watchfaces-20/ |
+| After the Weather / Scene Glass (20 analogue studies) | https://loktrishal-05.github.io/wearos-watchfaces-20/analog/ |
 | Playable game (Pixel Quest) | https://loktrishal-05.github.io/wearos-watchfaces-20/game/ |
 | Download page (APKs, Figma and Adobe zips) | https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest |
 
@@ -46,6 +47,8 @@
 
 ## What this is
 Twenty watch faces for round Wear OS watches (450 x 450), each with its **own way of showing time, date and health info** - not one layout with different wallpapers.
+
+The companion analogue collection includes twenty layered 466 × 466 designs. The [analogue gallery](docs/analog/) runs their hands on local time and includes the original always-on views. See [analogue sources](src/analog/README.md) for the artwork and generator chain.
 
 ## Features
 

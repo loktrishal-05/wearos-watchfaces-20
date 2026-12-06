@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.55 system-ui, sans-serif;
+  background: #111719;
+  color: #f2ede2;
+  --muted: #b4c2bf;
+  --accent: #eec68b;
+  --line: #445150;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main, footer { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+header { display: flex; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: #111719; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.08; }
+h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin: 2.5rem 0 .5rem; letter-spacing: -.025em; }
+h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: 0 0 .7rem; }
+.intro, #status, footer { color: var(--muted); }
+.intro { margin: 0; }
+.viewer { display: grid; grid-template-columns: minmax(0, 25rem) 1fr; align-items: center; gap: clamp(1.25rem, 6vw, 5rem); margin-block: 2rem 3.5rem; }
+.dial { aspect-ratio: 1; overflow: hidden; background: #000; border-radius: 12px; }
+.dial object, .dial img { display: block; width: 100%; height: 100%; }
+.details label { display: flex; gap: .65rem; align-items: center; min-height: 44px; width: fit-content; cursor: pointer; }
+.details input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
+.details a { display: inline-block; padding-block: .55rem; }
+.collection { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr)); gap: .75rem; }
+.collection button { display: grid; gap: .55rem; justify-items: start; padding: .55rem; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.collection button:hover, .collection button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.collection img { display: block; width: 100%; height: auto; border-radius: 7px; }
+footer { margin-top: 2rem; padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
+@media (max-width: 38rem) {
+  .viewer { grid-template-columns: minmax(0, 25rem); margin-bottom: 2.5rem; }
+}

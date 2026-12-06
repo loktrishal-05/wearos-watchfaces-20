@@ -16,13 +16,13 @@ HOW TO OPEN IN FIGMA
 1. In Figma press Ctrl+O / File > Import... or just drag a *_WITH_MOCKUP.svg file (or ALL_10_BOARD.svg for all ten at once) onto the canvas.
 2. Every layer arrives as its own named group: Studio background, Strap, 'Watch face (layers)' (all design layers inside, named 00..NN), Watch case, Glass reflection.
 3. *_DESIGN_ONLY.svg = the same face without the watch (450x450, circle-clipped).
-4. *_mockup.png = ready picture for chats/slides, *_flat_450.png = the bare face, *_live_preview.mp4 = recording of the real watch face running with taps.
+4. *_mockup.png = ready picture for chats/slides, *_flat_450.png = the bare face. Recordings are in [dist/videos](../dist/videos/).
 
 ## Adobe Photoshop
 
 HOW TO OPEN IN PHOTOSHOP / ADOBE
 1. Double-click a *_WITH_MOCKUP.psd (1200x1200, RGB 8-bit). Layers (bottom to top): Studio background, Strap, Screen (black), the design layers, Watch case/bezel/crown, Glass reflection. The five N faces (Aurora Smoke, Mochi, Nova HUD, Orbit, Galaxy Warp) draw their time/date as live system text, so their PSD holds the sprite layers (hidden) plus one visible 'FULL FACE' capture layer from the emulator.
 2. Edit or hide the design layers to change the face; hide the case/strap layers for a bare face. Layers are pixel layers (text is already rasterised; the real faces use live system text).
-3. *_mockup.png = ready picture for chats/slides, *_flat_450.png = the bare face, *_live_preview.mp4 = recording of the real watch face running with taps.
+3. *_mockup.png = ready picture for chats/slides, *_flat_450.png = the bare face. Recordings are in [dist/videos](../dist/videos/).
 
 New packages are generated under `build/design-handoff/`; the committed handoff files are published snapshots. See [build instructions](../documentation/BUILD.md).

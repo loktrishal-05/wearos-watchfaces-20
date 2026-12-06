@@ -20,3 +20,6 @@ node_modules/
 /assets/scenes_ai/
 /assets/galaxy.jpg
 /assets/uw_*.jpg
+# Intermediate analogue renders; published SVGs live in docs/analog/faces.
+/src/analog/*/exports/
+/src/analog/Cold_Signal_Frostline/Frostline_*

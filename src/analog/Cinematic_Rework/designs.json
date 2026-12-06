@@ -1,0 +1,362 @@
+[
+  {
+    "id": "02",
+    "slug": "tide-line",
+    "name": "Tide Line",
+    "material": "water",
+    "time": [
+      8,
+      57,
+      17
+    ],
+    "hour": "wedge",
+    "minute": "sword",
+    "seconds": "orbit",
+    "detail": "foam",
+    "accent": "#b8daec",
+    "cool": "#f6d7aa",
+    "key": 142,
+    "scene": "Ankle-height shot in a stony North Atlantic cove after sunset. A curling breaker arcs from lower right, with a translucent slate lip, sharp threads of foam and a muted peach reflection. One isolated rock below the wave gives scale. Deep open water and low-texture sky elsewhere. Wet, moody, documentary, high contrast without a broad white horizon.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Ankle-height shot in a stony North Atlantic cove after sunset. A curling breaker arcs from lower right, with a translucent slate lip, sharp threads of foam and a muted peach reflection. One isolated rock below the wave gives scale. Deep open water and low-texture sky elsewhere. Wet, moody, documentary, high contrast without a broad white horizon."
+  },
+  {
+    "id": "03",
+    "slug": "lantern-reef",
+    "name": "Lantern Reef",
+    "material": "water",
+    "time": [
+      9,
+      11,
+      42
+    ],
+    "hour": "wing",
+    "minute": "diver",
+    "seconds": "sub",
+    "detail": "bead",
+    "accent": "#9edbed",
+    "cool": "#e9ffff",
+    "key": 150,
+    "scene": "A reef manta banks close to camera, facing diagonally past the viewer beneath a slanted shaft of turquoise sunlight. One luminous wingtip toward lower right, convincing marine skin and a little suspended plankton. Deep ink blue water behind centre and upper half. One faint reef silhouette below. Authentic underwater cinematography, no extra fins or synthetic-looking light.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: A reef manta banks close to camera, facing diagonally past the viewer beneath a slanted shaft of turquoise sunlight. One luminous wingtip toward lower right, convincing marine skin and a little suspended plankton. Deep ink blue water behind centre and upper half. One faint reef silhouette below. Authentic underwater cinematography, no extra fins or synthetic-looking light."
+  },
+  {
+    "id": "04",
+    "slug": "koi-after-rain",
+    "name": "Koi After Rain",
+    "material": "water",
+    "time": [
+      10,
+      37,
+      23
+    ],
+    "hour": "petal",
+    "minute": "quill",
+    "seconds": "orbit",
+    "detail": "wake",
+    "accent": "#f0b870",
+    "cool": "#d8efdb",
+    "key": 128,
+    "scene": "Large-format overhead wildlife photograph. One rust-and-white koi breaks the black pond surface at lower right. A smaller pearl koi recedes below the surface. Real tapering wakes. One green lily pad near lower left. Open dark reflections at centre-left. Low raking light reveals the scale texture, with the depth of observing the fish through actual water.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Large-format overhead wildlife photograph. One rust-and-white koi breaks the black pond surface at lower right. A smaller pearl koi recedes below the surface. Real tapering wakes. One green lily pad near lower left. Open dark reflections at centre-left. Low raking light reveals the scale texture, with the depth of observing the fish through actual water."
+  },
+  {
+    "id": "05",
+    "slug": "salt-mirror",
+    "name": "Salt Mirror",
+    "material": "mineral",
+    "time": [
+      2,
+      49,
+      35
+    ],
+    "hour": "block",
+    "minute": "chisel",
+    "seconds": "sub",
+    "detail": "facet",
+    "accent": "#e3bfce",
+    "cool": "#e1e9f2",
+    "key": 155,
+    "scene": "Nightfall on a high-altitude salt mirror, camera near sharp mineral plates of cracked salt in the lower foreground. A thin rose afterglow traces the low horizon, mountains double in the water with actual ripples. Dark graduated indigo sky occupies most of upper image. Tactile crystalline texture only low, no pastel wash.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Nightfall on a high-altitude salt mirror, camera near sharp mineral plates of cracked salt in the lower foreground. A thin rose afterglow traces the low horizon, mountains double in the water with actual ripples. Dark graduated indigo sky occupies most of upper image. Tactile crystalline texture only low, no pastel wash."
+  },
+  {
+    "id": "06",
+    "slug": "cold-signal",
+    "name": "Cold Signal",
+    "material": "snow",
+    "time": [
+      10,
+      13,
+      37
+    ],
+    "hour": "signal",
+    "minute": "rail",
+    "seconds": "center",
+    "detail": "signal",
+    "accent": "#f0b6a7",
+    "cool": "#d6eaf8",
+    "key": 136,
+    "scene": "Dramatic truthful low-camera night film still beside a cast iron railway switch stand on a snowbound siding. One red glass lens with an old black hood at x=70%,y=69% reads as a railway signal at thumbnail. Wet scuffed railheads and ice-covered sleepers lead from bottom left into it, with a warm reflection from the red lamp. Dim cold blue light on the ground. Pine shadows and blue-black fog fill top and centre. Fine distant snow haze only; larger snow will be rendered on separate layers. No train, lettering or text.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Dramatic truthful low-camera night film still beside a cast iron railway switch stand on a snowbound siding. One red glass lens with an old black hood at x=70%,y=69% reads as a railway signal at thumbnail. Wet scuffed railheads and ice-covered sleepers lead from bottom left into it, with a warm reflection from the red lamp. Dim cold blue light on the ground. Pine shadows and blue-black fog fill top and centre. Fine distant snow haze only; larger snow will be rendered on separate layers. No train, lettering or text."
+  },
+  {
+    "id": "07",
+    "slug": "aurora-fold",
+    "name": "Aurora Fold",
+    "material": "frost",
+    "time": [
+      1,
+      39,
+      49
+    ],
+    "hour": "lance",
+    "minute": "wire",
+    "seconds": "orbit",
+    "detail": "comet",
+    "accent": "#87e6b1",
+    "cool": "#dceef5",
+    "key": 40,
+    "scene": "Cinematic winter lake at astronomical twilight shot low through a fringe of translucent lake ice. One green aurora folds in from upper right with dark gaps and faint reflection. Low firs and visibly fractured ice at bottom, atmospheric depth and natural ribbing. Black-green centre, powerful contrast, no oversaturated ribbons or star trails.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Cinematic winter lake at astronomical twilight shot low through a fringe of translucent lake ice. One green aurora folds in from upper right with dark gaps and faint reflection. Low firs and visibly fractured ice at bottom, atmospheric depth and natural ribbing. Black-green centre, powerful contrast, no oversaturated ribbons or star trails."
+  },
+  {
+    "id": "08",
+    "slug": "thunder-seam",
+    "name": "Thunder Seam",
+    "material": "storm",
+    "time": [
+      11,
+      21,
+      31
+    ],
+    "hour": "blade",
+    "minute": "lance",
+    "seconds": "center",
+    "detail": "fork",
+    "accent": "#c7d9e6",
+    "cool": "#f5e8d9",
+    "key": 253,
+    "scene": "Cinematic storm from a wet headland across tidal river flats. A single thin branching flash near left edge lights a veil of rain and steel-gray water. Upper middle deep charcoal cloud volume, dark far headland on right, nearest wet grass along bottom. One understated but distinct light, believable distance, no repeating bolts.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Cinematic storm from a wet headland across tidal river flats. A single thin branching flash near left edge lights a veil of rain and steel-gray water. Upper middle deep charcoal cloud volume, dark far headland on right, nearest wet grass along bottom. One understated but distinct light, believable distance, no repeating bolts."
+  },
+  {
+    "id": "09",
+    "slug": "ember-watch",
+    "name": "Ember Watch",
+    "material": "warm",
+    "time": [
+      12,
+      47,
+      22
+    ],
+    "hour": "chisel",
+    "minute": "poker",
+    "seconds": "center",
+    "detail": "ember",
+    "accent": "#f6ae69",
+    "cool": "#e7e1d2",
+    "key": 165,
+    "scene": "Macro night photo at ground level beside a nearly extinguished fire. Split black carbonized log angles into lower right, sharp grey bark flakes around one glowing seam. Two tiny sparks and wisp of lit smoke. Upper half remains almost-black forest with cool cast. Physical burn texture and actual contact shadow, no roaring flames.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Macro night photo at ground level beside a nearly extinguished fire. Split black carbonized log angles into lower right, sharp grey bark flakes around one glowing seam. Two tiny sparks and wisp of lit smoke. Upper half remains almost-black forest with cool cast. Physical burn texture and actual contact shadow, no roaring flames."
+  },
+  {
+    "id": "10",
+    "slug": "copper-orchard",
+    "name": "Copper Orchard",
+    "material": "leaf",
+    "time": [
+      8,
+      18,
+      44
+    ],
+    "hour": "leaf",
+    "minute": "quill",
+    "seconds": "orbit",
+    "detail": "leaf",
+    "accent": "#dfaa71",
+    "cool": "#f0e3cb",
+    "key": 116,
+    "scene": "One wet folded copper leaf hanging toward camera at lower right of a dark orchard lane. Backlit veins and beads sharp; beyond it a tunnel of crooked trunks recedes into real blue-green fog. Evening light on the one leaf, dark path and litter below. High-end film-still framing with layers and rich separation of dark tones.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: One wet folded copper leaf hanging toward camera at lower right of a dark orchard lane. Backlit veins and beads sharp; beyond it a tunnel of crooked trunks recedes into real blue-green fog. Evening light on the one leaf, dark path and litter below. High-end film-still framing with layers and rich separation of dark tones."
+  },
+  {
+    "id": "11",
+    "slug": "canyon-aperture",
+    "name": "Canyon Aperture",
+    "material": "mineral",
+    "time": [
+      1,
+      42,
+      26
+    ],
+    "hour": "wedge",
+    "minute": "chisel",
+    "seconds": "sub",
+    "detail": "rock",
+    "accent": "#edac80",
+    "cool": "#f3dbb4",
+    "key": 130,
+    "scene": "From inside a sculptural sandstone slot canyon. A thin amber shaft lights the stepped right-hand shelf and drifting dust just above it. The central burgundy slot turns black above, muted reflected red below. Sharp natural erosion lines on edges. Wide-lens scale and tactile rock, no exposed sky.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: From inside a sculptural sandstone slot canyon. A thin amber shaft lights the stepped right-hand shelf and drifting dust just above it. The central burgundy slot turns black above, muted reflected red below. Sharp natural erosion lines on edges. Wide-lens scale and tactile rock, no exposed sky."
+  },
+  {
+    "id": "12",
+    "slug": "lighthouse-watch",
+    "name": "Lighthouse Watch",
+    "material": "storm",
+    "time": [
+      10,
+      3,
+      53
+    ],
+    "hour": "beacon",
+    "minute": "spear",
+    "seconds": "sub",
+    "detail": "beacon",
+    "accent": "#e4de9f",
+    "cool": "#d4eaf3",
+    "key": 239,
+    "scene": "An isolated lighthouse at the foot of a cliff, camera low on wet rock through salty fog. Lamp paints a distinct low beam above the lower-left shoreline and leaves open black-blue space for the upper central dial. One vivid white shore-break at bottom, wind spray, atmospheric rolling clouds. A single practical light.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: An isolated lighthouse at the foot of a cliff, camera low on wet rock through salty fog. Lamp paints a distinct low beam above the lower-left shoreline and leaves open black-blue space for the upper central dial. One vivid white shore-break at bottom, wind spray, atmospheric rolling clouds. A single practical light."
+  },
+  {
+    "id": "13",
+    "slug": "night-ferry",
+    "name": "Night Ferry",
+    "material": "water",
+    "time": [
+      12,
+      42,
+      39
+    ],
+    "hour": "keel",
+    "minute": "wire",
+    "seconds": "sub",
+    "detail": "porthole",
+    "accent": "#eac28a",
+    "cool": "#c8e2f1",
+    "key": 144,
+    "scene": "Waterline film still as a modest passenger ferry passes behind cold harbour mist. Lower-right warm portholes and a legible silhouetted bridge. Irregular broken gold reflections down the frame. Upper and left black-blue fog, one soft real lens glow by the portholes. No skyline, names or people.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Waterline film still as a modest passenger ferry passes behind cold harbour mist. Lower-right warm portholes and a legible silhouetted bridge. Irregular broken gold reflections down the frame. Upper and left black-blue fog, one soft real lens glow by the portholes. No skyline, names or people."
+  },
+  {
+    "id": "14",
+    "slug": "fern-glass",
+    "name": "Fern Glass",
+    "material": "leaf",
+    "time": [
+      7,
+      56,
+      14
+    ],
+    "hour": "leaf",
+    "minute": "needle",
+    "seconds": "orbit",
+    "detail": "dew",
+    "accent": "#a6e5b7",
+    "cool": "#ebf7df",
+    "key": 111,
+    "scene": "Macro of a fern underside with one suspended drop that visibly refracts the vein structure, lower-right. Leaflets occupy one quadrant. Upper and central forest shadow with far bokeh. Light slips from the side onto matte leaf beside shiny convex water, physical lens detail and uneven depth.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Macro of a fern underside with one suspended drop that visibly refracts the vein structure, lower-right. Leaflets occupy one quadrant. Upper and central forest shadow with far bokeh. Light slips from the side onto matte leaf beside shiny convex water, physical lens detail and uneven depth."
+  },
+  {
+    "id": "15",
+    "slug": "basalt-coast",
+    "name": "Basalt Coast",
+    "material": "mineral",
+    "time": [
+      9,
+      22,
+      46
+    ],
+    "hour": "block",
+    "minute": "sword",
+    "seconds": "orbit",
+    "detail": "pillar",
+    "accent": "#ccd9df",
+    "cool": "#f0f1e4",
+    "key": 130,
+    "scene": "Ground-level monochrome coastal cinematography. Wet polygon basalt rises from lower left while dark surf unfurls a translucent rim of foam at bottom right. Slate horizon, dark silvery upper field with low textures. Authentic stone materials and tiny edge spray. Long-exposure contrast without soft stock-image greys.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Ground-level monochrome coastal cinematography. Wet polygon basalt rises from lower left while dark surf unfurls a translucent rim of foam at bottom right. Slate horizon, dark silvery upper field with low textures. Authentic stone materials and tiny edge spray. Long-exposure contrast without soft stock-image greys."
+  },
+  {
+    "id": "16",
+    "slug": "understory",
+    "name": "Understory",
+    "material": "leaf",
+    "time": [
+      10,
+      21,
+      41
+    ],
+    "hour": "twig",
+    "minute": "spear",
+    "seconds": "center",
+    "detail": "seed",
+    "accent": "#d7ba88",
+    "cool": "#d1e8bd",
+    "key": 115,
+    "scene": "Camera inches above a fast dark forest stream. A narrow late amber shaft picks out one wet moss log and glistening water lower right. Exposed stones nearby, humid depth and receding unlit trunks. Night-forest shadow behind the clock area; a believable quiet nature cinematography still.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Camera inches above a fast dark forest stream. A narrow late amber shaft picks out one wet moss log and glistening water lower right. Exposed stones nearby, humid depth and receding unlit trunks. Night-forest shadow behind the clock area; a believable quiet nature cinematography still."
+  },
+  {
+    "id": "17",
+    "slug": "ice-bloom",
+    "name": "Ice Bloom",
+    "material": "frost",
+    "time": [
+      1,
+      41,
+      29
+    ],
+    "hour": "shard",
+    "minute": "crystal",
+    "seconds": "orbit",
+    "detail": "shard",
+    "accent": "#a2dbf4",
+    "cool": "#f1f8ee",
+    "key": 142,
+    "scene": "High-magnification dark lake ice with a raised feathered crystal fracture emerging from lower right. Internal bubbles and physical glint from grazing light, separated sharp and soft planes. Silk-matte navy centre and top. Irregular wet specks, no duplicated snowflake patterns.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: High-magnification dark lake ice with a raised feathered crystal fracture emerging from lower right. Internal bubbles and physical glint from grazing light, separated sharp and soft planes. Silk-matte navy centre and top. Irregular wet specks, no duplicated snowflake patterns."
+  },
+  {
+    "id": "19",
+    "slug": "orbital-limb",
+    "name": "Orbital Limb",
+    "material": "astral",
+    "time": [
+      10,
+      26,
+      34
+    ],
+    "hour": "open",
+    "minute": "foil",
+    "seconds": "orbit",
+    "detail": "satellite",
+    "accent": "#a7cfef",
+    "cool": "#e5ecfd",
+    "key": 167,
+    "scene": "Large-format low-Earth-orbit photograph of first sunlight. Thin credible atmosphere arcs from lower left to lower-mid right, sparse city lights and broken cloud layer slightly below the terminator. Upper and middle black-violet space. Expert exposure on the thin edge and physically convincing atmosphere, no spacecraft or extra planet.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Large-format low-Earth-orbit photograph of first sunlight. Thin credible atmosphere arcs from lower left to lower-mid right, sparse city lights and broken cloud layer slightly below the terminator. Upper and middle black-violet space. Expert exposure on the thin edge and physically convincing atmosphere, no spacecraft or extra planet."
+  },
+  {
+    "id": "20",
+    "slug": "moth-hour",
+    "name": "Moth Hour",
+    "material": "leaf",
+    "time": [
+      8,
+      9,
+      24
+    ],
+    "hour": "wing",
+    "minute": "needle",
+    "seconds": "sub",
+    "detail": "vein",
+    "accent": "#cdd9a0",
+    "cool": "#f1ebd6",
+    "key": 120,
+    "scene": "Wildlife macro at night, one luna moth from three-quarters side clinging to damp dark bark at lower right. Velvety pale sage wing scales and translucent veins, one wing tipped toward camera and gentle wing-tail depth. Side light on bark drops. Black putty shadow upper and middle. Real documentary intimacy, no perfect posed symmetry.",
+    "prompt": "One edge-to-edge square photoreal cinematic scene plate under an analogue dial designed separately. High-end film still, one discernible light source, distinct near and far planes, believable surface texture, textured shadows, controlled blacks and local highlights. No devices, dials, rings, hands, ticks, graphics, marks, text, logos or UI. Clean dark centre and room for clock hands. Subject clearly identifiable on a 466px round dial and 140px thumbnail. Keep most bright details inside the circular crop. No cheap tint, plastic CGI, painting or cartoon.\n\nScene: Wildlife macro at night, one luna moth from three-quarters side clinging to damp dark bark at lower right. Velvety pale sage wing scales and translucent veins, one wing tipped toward camera and gentle wing-tail depth. Side light on bark drops. Black putty shadow upper and middle. Real documentary intimacy, no perfect posed symmetry."
+  }
+]
