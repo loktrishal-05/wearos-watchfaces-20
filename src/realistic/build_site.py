@@ -34,7 +34,7 @@ dl{margin:14px 0;display:grid;grid-template-columns:90px 1fr;gap:8px 14px}dt{col
 footer{padding:30px 20px 60px;text-align:center;color:var(--mut);font-size:.9rem}code{background:var(--card);padding:2px 6px;border-radius:6px}
 </style></head><body>
 <header><h1>20 Wear OS Watch Faces</h1><p>Designed with code, real photography and 3D lighting. Tap the watch below to test the touch reactions, play the Pixel Quest game in your browser, and read how each design was made.</p>
-<div class="btns"><a class="btn p" href="#demo">Try the touch demo</a><a class="btn" href="#game">Play Pixel Quest</a><a class="btn" href="#gallery">All 20 designs</a><a class="btn" href="https://github.com/__REPO__/releases/latest">Downloads (APK, Figma, Adobe)</a></div></header>
+<div class="btns"><a class="btn p" href="#demo">Try the touch demo</a><a class="btn" href="#game">Play Pixel Quest</a><a class="btn" href="#gallery">All 20 Wear OS designs</a><a class="btn" href="analog/">20 analogue designs</a><a class="btn" href="https://github.com/__REPO__/releases/latest">Downloads (APK, Figma, Adobe)</a></div></header>
 <section id="demo"><h2>Touch demo</h2><p class="sub">These are real recordings of the faces running on a Wear OS emulator. Click / tap the screen: the watch plays the reaction recorded for that touch.</p>
 <div class="demo"><div><div class="watch" id="watch"><img src="frame/bg.jpg" alt=""><div class="screen" id="screen"><video id="vi" class="idle" muted loop playsinline autoplay></video><video id="vt" class="tap" muted playsinline></video></div><img src="frame/over.png" alt=""></div><div class="hint" id="hint"></div></div>
 <div class="info"><div><span class="badge" id="b1"></span><span class="badge" id="b2"></span></div><h3 id="nm"></h3><p class="tag" id="tg"></p>
