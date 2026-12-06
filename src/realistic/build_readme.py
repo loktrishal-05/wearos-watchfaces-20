@@ -1,5 +1,6 @@
 """Generate the repository README from the design catalog; does not write the site."""
 import os, sys
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
 from faces_data import FACES
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -14,13 +15,14 @@ L = []
 A = L.append
 A(f"""<div align="center">
 
-# 20 Wear OS Watch Faces
+# 40 Watch Face Designs
 
 **Designed with code, real photography and 3D lighting - with touch reactions, a playable game, and Figma + Adobe design files.**
 
-![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
+![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-40-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### [Live demo: explore every design and test touch]({PAGES})
+### [20 Analogue Faces — Live Demo]({PAGES}analog/)
+### [20 Digital Wear OS Faces — Touch Demo]({PAGES})
 ### [Play Pixel Quest in the browser]({PAGES}game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files]({REL})
 
 <img src="{RAW}/gifs/A01_MeFilter.gif" width="190"> <img src="{RAW}/gifs/R10_ThunderSky.gif" width="190"> <img src="{RAW}/gifs/R12_KoiPond.gif" width="190"> <img src="{RAW}/gifs/A03_PixelQuest.gif" width="190">
@@ -29,12 +31,24 @@ A(f"""<div align="center">
 
 ---
 
+## Links
+
+| What | Link |
+|---|---|
+| Repository | https://github.com/{USER}/{MAIN} |
+| Wear OS demo (20 faces, touch test) | {PAGES} |
+| After the Weather / Scene Glass (20 analogue studies) | {PAGES}analog/ |
+| Playable game (Pixel Quest) | {PAGES}game/ |
+| Download page (APKs, Figma and Adobe zips) | {REL} |
+
+---
+
 ## Contents
 
 1. [What this is](#what-this-is)
 2. [Features](#features)
 3. [Quick start](#quick-start)
-4. [Gallery](#gallery)
+4. [Analogue gallery](#20-analogue-designs--after-the-weather) · [Digital gallery](#20-digital-wear-os-designs)
 5. [Every design explained](#every-design-explained)
 6. [How the faces are designed and built](#how-the-faces-are-designed-and-built)
 7. [Test the touch features](#test-the-touch-features)
@@ -49,6 +63,8 @@ A(f"""<div align="center">
 
 ## What this is
 Twenty watch faces for round Wear OS watches (450 x 450), each with its **own way of showing time, date and health info** - not one layout with different wallpapers.
+
+The companion analogue collection includes twenty layered 466 × 466 designs. The [analogue gallery](docs/analog/) runs their hands on local time and includes the original always-on views. See [analogue sources](src/analog/README.md) for the artwork and generator chain.
 
 ## Features
 
@@ -69,7 +85,22 @@ adb install -r dist/apks/PixelQuest_Game.apk
 Open http://localhost:8000/ for the demo. Select the installed face in the watch face picker.
 Install both Pixel Quest APKs to use the face's PLAY button. See [build instructions](documentation/BUILD.md) to regenerate artifacts.
 
-## Gallery
+## 20 Analogue Designs — After the Weather
+
+[Open the live analogue demo]({PAGES}analog/) to see the hands run on local time. Each thumbnail links to its editable SVG. [View all analogue files](docs/analog/faces/) · [Render scripts and inputs](src/analog/).
+
+<table>""")
+analogue_faces = sorted(Path(ROOT, RAW, "analog", "faces").glob("*/active.svg"))
+for offset in range(0, len(analogue_faces), 4):
+    A("<tr>")
+    for artwork in analogue_faces[offset:offset + 4]:
+        folder = artwork.parent.relative_to(ROOT).as_posix()
+        name = artwork.parent.name.split("-", 1)[1].replace("-", " ").title()
+        A(f'<td><a href="{folder}/active.svg"><img src="{folder}/preview.webp" width="128" alt="" /><br>{name}</a></td>')
+    A("</tr>")
+A("""</table>
+
+## 20 Digital Wear OS Designs
 <table>""")
 cells = [f"<td align='center'><img src='{RAW}/gifs/{f['id']}.gif' width='170'><br><b>{nice(f)}</b><br><sub>{f['tagline']}</sub></td>" for f in FACES]
 for i in range(0, 20, 4): A("<tr>" + "".join(cells[i:i + 4]) + "</tr>")
@@ -145,8 +176,10 @@ Face ids are `com.nightglass.<aNN|rNN>v2` (e.g. `a01v2`, `r10v2`); the N-series 
 
 | Set | Faces | Files per face |
 |---|---|---|
-| `figma` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg` (layered, drag into Figma), `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG, live video; plus `ALL_10_BOARD.svg` |
-| `adobe` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd` (1200 x 1200, layers: background, strap, screen, design layers, case, glass), mockup PNG, flat PNG, live video |
+| `figma` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg`, `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG; plus `ALL_10_BOARD.svg` |
+| `adobe` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd`, `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG |
+
+The Wear OS recordings are shared in [`dist/videos/`](dist/videos/).
 
 Faces N01-N06 draw time/date as live system text, so their PSD has the sprite layers (hidden) plus one visible emulator-capture layer.
 
@@ -170,9 +203,11 @@ Generated APKs, layers and design packages are written under ignored `build/`.
 
 ```text
 docs/                          GitHub Pages root and playable browser game
+  analog/                      Twenty editable analogue dials and live browser demo
 documentation/                 Architecture, catalog, build, touch testing, AI log
   ai-briefs/                   Historical AI prompts
 src/                           Python generation and export tools
+  analog/                      Scene Glass render scripts and art inputs
   engine/                      Packaging, shared effects, N-series generators
   faces/                       Shared kit, R/A-series generators, exporters
   realistic/                   Photo/3D generators, mockups, package/site builders

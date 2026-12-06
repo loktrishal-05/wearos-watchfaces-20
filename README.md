@@ -4,9 +4,10 @@
 
 **Designed with code, real photography and 3D lighting - with touch reactions, a playable game, and Figma + Adobe design files.**
 
-![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-20-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
+![Wear OS](https://img.shields.io/badge/Wear%20OS-4%20%2F%205-4285F4?logo=wearos&logoColor=white) ![WFF](https://img.shields.io/badge/Watch%20Face%20Format-v2-34A853) ![faces](https://img.shields.io/badge/faces-40-ff7ad9) ![game](https://img.shields.io/badge/game-Pixel%20Quest-yellow) ![AI](https://img.shields.io/badge/AI--assisted-Claude%20%2B%20Codex-7cf0ff)
 
-### [20 Wear OS faces · touch demo](https://loktrishal-05.github.io/wearos-watchfaces-20/) &nbsp;|&nbsp; [20 analogue faces · live clocks](https://loktrishal-05.github.io/wearos-watchfaces-20/analog/)
+### [20 Analogue Faces — Live Demo](https://loktrishal-05.github.io/wearos-watchfaces-20/analog/)
+### [20 Digital Wear OS Faces — Touch Demo](https://loktrishal-05.github.io/wearos-watchfaces-20/)
 ### [Play Pixel Quest in the browser](https://loktrishal-05.github.io/wearos-watchfaces-20/game/) &nbsp;|&nbsp; [Download APKs / Figma / Adobe files](https://github.com/loktrishal-05/wearos-watchfaces-20/releases/latest)
 
 <img src="docs/gifs/A01_MeFilter.gif" width="190"> <img src="docs/gifs/R10_ThunderSky.gif" width="190"> <img src="docs/gifs/R12_KoiPond.gif" width="190"> <img src="docs/gifs/A03_PixelQuest.gif" width="190">
@@ -32,7 +33,7 @@
 1. [What this is](#what-this-is)
 2. [Features](#features)
 3. [Quick start](#quick-start)
-4. [Gallery](#gallery)
+4. [Analogue gallery](#20-analogue-designs--after-the-weather) · [Digital gallery](#20-digital-wear-os-designs)
 5. [Every design explained](#every-design-explained)
 6. [How the faces are designed and built](#how-the-faces-are-designed-and-built)
 7. [Test the touch features](#test-the-touch-features)
@@ -69,7 +70,44 @@ adb install -r dist/apks/PixelQuest_Game.apk
 Open http://localhost:8000/ for the demo. Select the installed face in the watch face picker.
 Install both Pixel Quest APKs to use the face's PLAY button. See [build instructions](documentation/BUILD.md) to regenerate artifacts.
 
-## Gallery
+## 20 Analogue Designs — After the Weather
+
+[Open the live analogue demo](https://loktrishal-05.github.io/wearos-watchfaces-20/analog/) to see the hands run on local time. Each thumbnail links to its editable SVG. [View all analogue files](docs/analog/faces/) · [Render scripts and inputs](src/analog/).
+
+<table>
+<tr>
+<td><a href="docs/analog/faces/01-last-light/active.svg"><img src="docs/analog/faces/01-last-light/preview.webp" width="128" alt="" /><br>Last Light</a></td>
+<td><a href="docs/analog/faces/02-tide-line/active.svg"><img src="docs/analog/faces/02-tide-line/preview.webp" width="128" alt="" /><br>Tide Line</a></td>
+<td><a href="docs/analog/faces/03-lantern-reef/active.svg"><img src="docs/analog/faces/03-lantern-reef/preview.webp" width="128" alt="" /><br>Lantern Reef</a></td>
+<td><a href="docs/analog/faces/04-koi-after-rain/active.svg"><img src="docs/analog/faces/04-koi-after-rain/preview.webp" width="128" alt="" /><br>Koi After Rain</a></td>
+</tr>
+<tr>
+<td><a href="docs/analog/faces/05-salt-mirror/active.svg"><img src="docs/analog/faces/05-salt-mirror/preview.webp" width="128" alt="" /><br>Salt Mirror</a></td>
+<td><a href="docs/analog/faces/06-cold-signal/active.svg"><img src="docs/analog/faces/06-cold-signal/preview.webp" width="128" alt="" /><br>Cold Signal</a></td>
+<td><a href="docs/analog/faces/07-aurora-fold/active.svg"><img src="docs/analog/faces/07-aurora-fold/preview.webp" width="128" alt="" /><br>Aurora Fold</a></td>
+<td><a href="docs/analog/faces/08-thunder-seam/active.svg"><img src="docs/analog/faces/08-thunder-seam/preview.webp" width="128" alt="" /><br>Thunder Seam</a></td>
+</tr>
+<tr>
+<td><a href="docs/analog/faces/09-ember-watch/active.svg"><img src="docs/analog/faces/09-ember-watch/preview.webp" width="128" alt="" /><br>Ember Watch</a></td>
+<td><a href="docs/analog/faces/10-copper-orchard/active.svg"><img src="docs/analog/faces/10-copper-orchard/preview.webp" width="128" alt="" /><br>Copper Orchard</a></td>
+<td><a href="docs/analog/faces/11-canyon-aperture/active.svg"><img src="docs/analog/faces/11-canyon-aperture/preview.webp" width="128" alt="" /><br>Canyon Aperture</a></td>
+<td><a href="docs/analog/faces/12-lighthouse-watch/active.svg"><img src="docs/analog/faces/12-lighthouse-watch/preview.webp" width="128" alt="" /><br>Lighthouse Watch</a></td>
+</tr>
+<tr>
+<td><a href="docs/analog/faces/13-night-ferry/active.svg"><img src="docs/analog/faces/13-night-ferry/preview.webp" width="128" alt="" /><br>Night Ferry</a></td>
+<td><a href="docs/analog/faces/14-fern-glass/active.svg"><img src="docs/analog/faces/14-fern-glass/preview.webp" width="128" alt="" /><br>Fern Glass</a></td>
+<td><a href="docs/analog/faces/15-basalt-coast/active.svg"><img src="docs/analog/faces/15-basalt-coast/preview.webp" width="128" alt="" /><br>Basalt Coast</a></td>
+<td><a href="docs/analog/faces/16-understory/active.svg"><img src="docs/analog/faces/16-understory/preview.webp" width="128" alt="" /><br>Understory</a></td>
+</tr>
+<tr>
+<td><a href="docs/analog/faces/17-ice-bloom/active.svg"><img src="docs/analog/faces/17-ice-bloom/preview.webp" width="128" alt="" /><br>Ice Bloom</a></td>
+<td><a href="docs/analog/faces/18-umbra/active.svg"><img src="docs/analog/faces/18-umbra/preview.webp" width="128" alt="" /><br>Umbra</a></td>
+<td><a href="docs/analog/faces/19-orbital-limb/active.svg"><img src="docs/analog/faces/19-orbital-limb/preview.webp" width="128" alt="" /><br>Orbital Limb</a></td>
+<td><a href="docs/analog/faces/20-moth-hour/active.svg"><img src="docs/analog/faces/20-moth-hour/preview.webp" width="128" alt="" /><br>Moth Hour</a></td>
+</tr>
+</table>
+
+## 20 Digital Wear OS Designs
 <table>
 <tr><td align='center'><img src='docs/gifs/A01_MeFilter.gif' width='170'><br><b>A01 - Me-Filter</b><br><sub>A glossy 3D avatar that waves hello - like a 3D sticker on your wrist.</sub></td><td align='center'><img src='docs/gifs/A02_SynthwaveDrive.gif' width='170'><br><b>A02 - Synthwave Drive</b><br><sub>80s neon sunset with a road grid that keeps moving toward the horizon.</sub></td><td align='center'><img src='docs/gifs/A03_PixelQuest.gif' width='170'><br><b>A03 - Pixel Quest</b><br><sub>An 8-bit world where the time is your score - with a real game one tap away.</sub></td><td align='center'><img src='docs/gifs/R01_RainWindow.gif' width='170'><br><b>R01 - Rain Window</b><br><sub>A rainy night street seen through a wet window.</sub></td></tr>
 <tr><td align='center'><img src='docs/gifs/R02_MonsoonHills.gif' width='170'><br><b>R02 - Monsoon Hills</b><br><sub>A real misty monsoon forest with a brass sun-dial that follows the sky.</sub></td><td align='center'><img src='docs/gifs/R03_SnowfallNight.gif' width='170'><br><b>R03 - Snowfall Night</b><br><sub>A snowy village at night that tells time in words.</sub></td><td align='center'><img src='docs/gifs/R04_FrostedPane.gif' width='170'><br><b>R04 - Frosted Pane</b><br><sub>Ice crystals growing on a twilight window around a Roman dial.</sub></td><td align='center'><img src='docs/gifs/R05_DeepBlue.gif' width='170'><br><b>R05 - Deep Blue</b><br><sub>A giant manta ray gliding through deep blue water - just the time on top.</sub></td></tr>
@@ -531,8 +569,10 @@ Face ids are `com.nightglass.<aNN|rNN>v2` (e.g. `a01v2`, `r10v2`); the N-series 
 
 | Set | Faces | Files per face |
 |---|---|---|
-| `figma` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg` (layered, drag into Figma), `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG, live video; plus `ALL_10_BOARD.svg` |
-| `adobe` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd` (1200 x 1200, layers: background, strap, screen, design layers, case, glass), mockup PNG, flat PNG, live video |
+| `figma` | A01-A03, R01-R07 | `*_WITH_MOCKUP.svg`, `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG; plus `ALL_10_BOARD.svg` |
+| `adobe` | R08-R12, N01-N04, N06 | `*_WITH_MOCKUP.psd`, `*_DESIGN_ONLY.svg`, mockup PNG, flat PNG |
+
+The Wear OS recordings are shared in [`dist/videos/`](dist/videos/).
 
 Faces N01-N06 draw time/date as live system text, so their PSD has the sprite layers (hidden) plus one visible emulator-capture layer.
 
@@ -556,9 +596,11 @@ Generated APKs, layers and design packages are written under ignored `build/`.
 
 ```text
 docs/                          GitHub Pages root and playable browser game
+  analog/                      Twenty editable analogue dials and live browser demo
 documentation/                 Architecture, catalog, build, touch testing, AI log
   ai-briefs/                   Historical AI prompts
 src/                           Python generation and export tools
+  analog/                      Scene Glass render scripts and art inputs
   engine/                      Packaging, shared effects, N-series generators
   faces/                       Shared kit, R/A-series generators, exporters
   realistic/                   Photo/3D generators, mockups, package/site builders
