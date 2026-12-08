@@ -215,7 +215,8 @@ final class GameView extends View implements Choreographer.FrameCallback {
             rect(x,58,24,12,0xff303e7c); rect(x+4,54,17,6,0xff303e7c); rect(x+9,51,8,4,0xff303e7c);
             rect(x-8,65,27,5,0xff286276); rect(x-2,62,16,4,0xff286276);
         }
-        int castle=74-(int)((distance*.07f)%125);
+        // Start at x=74 and wrap off the right edge so the castle scrolls in instead of popping in mid-screen.
+        int castle=90-(int)((distance*.07f+16)%125);
         rect(castle,53,14,17,0xff674535); rect(castle,52,3,4,0xff674535); rect(castle+6,52,3,4,0xff674535); rect(castle+12,52,3,4,0xff674535);
         rect(castle+5,63,4,7,0xff18142e); rect(castle+3,58,2,3,0xff15152f); rect(castle+10,58,2,3,0xff15152f);
         rect(0,70,90,3,0xff4bc775); rect(0,73,90,17,0xff784c38);
